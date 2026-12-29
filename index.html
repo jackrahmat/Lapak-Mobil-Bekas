@@ -12,10 +12,17 @@
 header{background:var(--navy);color:#fff;padding:18px 20px}
 .wrap{max-width:960px;margin:auto}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.logo{width:42px;height:42px;border-radius:12px;background:var(--green);display:grid;place-items:center;font-size:23px}
 .hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:48px 20px 54px}
+.hero-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
 .hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 14px;max-width:650px}.hero p{color:#d9e4ec;max-width:620px;margin:0 0 24px}
 .pill{display:inline-block;background:#244b60;color:#d9f8e9;border:1px solid #3a6a78;padding:6px 12px;border-radius:30px;font-size:13px;margin-bottom:16px}
 .button{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:13px 20px;font-weight:700;cursor:pointer;font-size:15px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px}.button.secondary{background:transparent;border:1px solid #8ca5b7;color:#fff}
+.hero-photo{position:relative;min-height:300px;border:1px solid #ffffff40;border-radius:20px;overflow:hidden;background:#1d3448;box-shadow:0 18px 40px #07132155}
+.hero-photo img{display:block;width:100%;height:330px;object-fit:cover}
+.photo-caption{position:absolute;right:12px;bottom:12px;left:12px;padding:12px 14px;border:1px solid #ffffff30;border-radius:12px;background:#10243acc;color:#fff;backdrop-filter:blur(8px)}
+.photo-caption strong{display:block;font-size:15px}.photo-caption span{color:#d9e4ec;font-size:12px}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:20px;color:#e2eee8;font-size:13px}
+.hero-points span:before{content:"✓";color:#6ce0a7;font-weight:800;margin-right:7px}
 main{padding:28px 16px 50px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 5px 20px #10243a0a}
 h2{margin:0 0 6px;font-size:23px}.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
@@ -39,19 +46,26 @@ footer{text-align:center;color:#778594;font-size:13px;padding:22px}
 .share-note{margin:16px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
 .share-status{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);padding:11px 16px;border-radius:9px;background:var(--navy);color:#fff;font-size:14px;box-shadow:0 5px 20px #10243a33}
 .share-status[hidden]{display:none}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:38px 20px}.panel{padding:19px}.row{grid-template-columns:1fr}}
+@media(max-width:720px){.grid,.hero-layout{grid-template-columns:1fr}.hero{padding:38px 20px}.hero-layout{gap:26px}.hero-photo{min-height:230px}.hero-photo img{height:250px}.panel{padding:19px}.row{grid-template-columns:1fr}}
 @media(max-width:420px){.share-card{padding:19px}.share-options{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="wrap brand"><div class="logo">🚘</div><div>Lapak Mobil Bekas<small style="display:block;font-size:11px;font-weight:400;color:#c5d5df">Tempat mulai menjual mobil Anda</small></div></div></header>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-layout">
+<div>
 <span class="pill">Pendaftaran penjual dibuka · Jabodetabek</span>
-<h1>Mau jual mobil? Mulai dari sini.</h1>
-<p>Daftarkan mobil Anda melalui formulir sederhana. Tim Lapak Mobil Bekas akan menghubungi Anda untuk memeriksa informasi sebelum iklan ditayangkan.</p>
+<h1>Saatnya mobil kesayanganmu menemukan pemilik baru.</h1>
+<p>Jual mobil jadi lebih mudah di Lapak Mobil Bekas. Isi data singkat, kirim foto lewat WhatsApp, dan tim kami akan membantu memverifikasi sebelum iklan ditayangkan.</p>
 <div class="hero-actions">
 <a class="button" href="#form">Daftarkan Mobil</a>
 <button class="button secondary" id="openShare" type="button" aria-haspopup="dialog" aria-controls="shareModal">Bagikan</button>
+</div>
+<div class="hero-points"><span>Proses pendaftaran mudah</span><span>Dibantu admin</span><span>Jangkauan Jabodetabek</span></div>
+</div>
+<div class="hero-photo">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Innova_Crysta.jpg?width=1200" alt="Contoh Toyota Innova Reborn untuk iklan mobil bekas" fetchpriority="high">
+<div class="photo-caption"><strong>Contoh tampilan iklan</strong><span>Toyota Innova Reborn · Mobil terawat, siap bertemu pemilik baru</span><a href="https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta.jpg" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:4px;color:#d9f8e9;font-size:11px">Sumber foto: Wikimedia Commons</a></div>
 </div>
 </div></section>
 <main class="wrap"><div class="grid">
