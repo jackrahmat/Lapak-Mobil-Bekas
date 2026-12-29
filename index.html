@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>Lapak Mobil Bekas | Pasang Iklan Mobil</title>
+<style>
+:root{--navy:#10243a;--navy2:#183650;--green:#16a36a;--ink:#172536;--muted:#667586;--bg:#f3f6f8;--line:#dce4ea}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:18px 20px}
+.wrap{max-width:960px;margin:auto}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.logo{width:42px;height:42px;border-radius:12px;background:var(--green);display:grid;place-items:center;font-size:23px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:48px 20px 54px}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 14px;max-width:650px}.hero p{color:#d9e4ec;max-width:620px;margin:0 0 24px}
+.pill{display:inline-block;background:#244b60;color:#d9f8e9;border:1px solid #3a6a78;padding:6px 12px;border-radius:30px;font-size:13px;margin-bottom:16px}
+.button{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:13px 20px;font-weight:700;cursor:pointer;font-size:15px}
+main{padding:28px 16px 50px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 5px 20px #10243a0a}
+h2{margin:0 0 6px;font-size:23px}.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd6df;border-radius:9px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #b5ead2;border-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}textarea{min-height:95px;resize:vertical}
+.note{font-size:13px;color:var(--muted);background:#f2f7f5;border-radius:10px;padding:12px;margin:16px 0}
+.side h3{margin:0 0 12px}.step{display:flex;gap:12px;margin:16px 0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:#e4f6ed;color:#087d4c;display:grid;place-items:center;font-weight:800}
+.side p{margin:2px 0;color:var(--muted);font-size:14px}.privacy{font-size:13px;color:var(--muted);margin-top:15px}
+footer{text-align:center;color:#778594;font-size:13px;padding:22px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:38px 20px}.panel{padding:19px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><div class="logo">🚘</div><div>Lapak Mobil Bekas<small style="display:block;font-size:11px;font-weight:400;color:#c5d5df">Tempat mulai menjual mobil Anda</small></div></div></header>
+<section class="hero"><div class="wrap">
+<span class="pill">Pendaftaran penjual dibuka · Jabodetabek</span>
+<h1>Mau jual mobil? Mulai dari sini.</h1>
+<p>Daftarkan mobil Anda melalui formulir sederhana. Tim Lapak Mobil Bekas akan menghubungi Anda untuk memeriksa informasi sebelum iklan ditayangkan.</p>
+<a class="button" href="#form">Daftarkan Mobil</a>
+</div></section>
+<main class="wrap"><div class="grid">
+<section class="panel" id="form">
+<h2>Formulir Jual Mobil</h2><p class="sub">Isi informasi mobil dengan benar. Kolom bertanda * wajib diisi.</p>
+<form id="sellerForm">
+<label for="nama">Nama penjual *</label><input id="nama" required placeholder="Nama Anda">
+<label for="wa">Nomor WhatsApp penjual *</label><input id="wa" required inputmode="tel" placeholder="Contoh: 0812xxxxxxxx">
+<label for="lokasi">Lokasi mobil *</label><input id="lokasi" required placeholder="Contoh: Bekasi, Jakarta Selatan">
+<div class="row">
+<div><label for="merek">Merek mobil *</label><input id="merek" required placeholder="Toyota, Honda, dll."></div>
+<div><label for="model">Tipe / model *</label><input id="model" required placeholder="Avanza, Brio, dll."></div>
+</div>
+<div class="row">
+<div><label for="tahun">Tahun *</label><input id="tahun" required type="number" min="1980" max="2027" placeholder="2020"></div>
+<div><label for="harga">Harga yang diminta *</label><input id="harga" required placeholder="Contoh: 150 juta"></div>
+</div>
+<label for="detail">Keterangan mobil</label><textarea id="detail" placeholder="Warna, transmisi, kilometer, kondisi, pajak, dan informasi lainnya"></textarea>
+<div class="note">Setelah menekan tombol kirim, WhatsApp admin akan terbuka dengan data Anda. Silakan kirim pesan tersebut dan lampirkan foto mobil melalui WhatsApp.</div>
+<button class="button" type="submit">Kirim Pendaftaran via WhatsApp</button>
+<p class="privacy">Nomor WhatsApp dan data penjual hanya untuk keperluan verifikasi admin, tidak ditampilkan kepada publik.</p>
+</form>
+</section>
+<aside class="panel side">
+<h3>Bagaimana prosesnya?</h3>
+<div class="step"><div class="num">1</div><div><b>Isi formulir</b><p>Masukkan data diri dan informasi mobil.</p></div></div>
+<div class="step"><div class="num">2</div><div><b>Kirim ke admin</b><p>Data diteruskan melalui WhatsApp Lapak Mobil Bekas.</p></div></div>
+<div class="step"><div class="num">3</div><div><b>Verifikasi</b><p>Admin menghubungi Anda untuk pemeriksaan data dan foto.</p></div></div>
+<div class="step"><div class="num">4</div><div><b>Siap ditampilkan</b><p>Jika disetujui, mobil dapat dipublikasikan oleh admin.</p></div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<b>Wilayah layanan tahap awal</b><p>Jakarta, Bogor, Depok, Tangerang, dan Bekasi.</p>
+</aside>
+</div></main>
+<footer>© 2026 Lapak Mobil Bekas · Pendaftaran penjual</footer>
+<script>
+document.getElementById('sellerForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const val=id=>document.getElementById(id).value.trim();
+ const pesan=[
+  'Halo Admin Lapak Mobil Bekas, saya ingin mendaftarkan mobil untuk dijual.',
+  '',
+  'Nama: '+val('nama'),
+  'WhatsApp penjual: '+val('wa'),
+  'Lokasi: '+val('lokasi'),
+  'Merek: '+val('merek'),
+  'Tipe/model: '+val('model'),
+  'Tahun: '+val('tahun'),
+  'Harga: '+val('harga'),
+  'Keterangan: '+(val('detail')||'-'),
+  '',
+  'Saya akan mengirimkan foto mobil melalui WhatsApp.'
+ ].join('\n');
+ window.open('https://wa.me/6281318698663?text='+encodeURIComponent(pesan),'_blank');
+});
+</script>
+</body>
+</html>
