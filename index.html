@@ -33,6 +33,14 @@ input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd6df;bord
 input:focus,select:focus,textarea:focus{outline:2px solid #b5ead2;border-color:var(--green)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}textarea{min-height:95px;resize:vertical}
 .note{font-size:13px;color:var(--muted);background:#f2f7f5;border-radius:10px;padding:12px;margin:16px 0}
+.field-help{margin:5px 0 0;color:var(--muted);font-size:12px}
+.photo-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.photo-preview[hidden]{display:none}
+.photo-preview figure{margin:0;min-width:0}
+.photo-preview img{display:block;width:100%;height:90px;object-fit:cover;border-radius:8px;background:#eef2f5}
+.photo-preview figcaption{overflow:hidden;margin-top:4px;color:var(--muted);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.photo-status{margin:8px 0 0;color:var(--muted);font-size:12px}
+.photo-status.error{color:#b42318}
 .side h3{margin:0 0 12px}.step{display:flex;gap:12px;margin:16px 0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:#e4f6ed;color:#087d4c;display:grid;place-items:center;font-weight:800}
 .side p{margin:2px 0;color:var(--muted);font-size:14px}.privacy{font-size:13px;color:var(--muted);margin-top:15px}
 footer{text-align:center;color:#778594;font-size:13px;padding:22px}
@@ -77,16 +85,22 @@ footer{text-align:center;color:#778594;font-size:13px;padding:22px}
 <h2>Formulir Jual Mobil</h2><p class="sub">Isi informasi mobil dengan benar. Kolom bertanda * wajib diisi.</p>
 <form id="sellerForm">
 <label for="nama">Nama penjual *</label><input id="nama" required placeholder="Nama Anda">
-<label for="wa">Nomor WhatsApp penjual *</label><input id="wa" required inputmode="tel" placeholder="Contoh: 0812xxxxxxxx">
+<label for="wa">Nomor WhatsApp penjual *</label><input id="wa" required type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 0812xxxxxxxx" aria-describedby="waHelp">
+<p class="field-help" id="waHelp">Gunakan nomor WhatsApp Indonesia, misalnya 0812xxxxxxxx atau +62812xxxxxxxx.</p>
 <label for="lokasi">Lokasi mobil *</label><input id="lokasi" required placeholder="Contoh: Bekasi, Jakarta Selatan">
 <div class="row">
 <div><label for="merek">Merek mobil *</label><input id="merek" required placeholder="Toyota, Honda, dll."></div>
 <div><label for="model">Tipe / model *</label><input id="model" required placeholder="Avanza, Brio, dll."></div>
 </div>
 <div class="row">
-<div><label for="tahun">Tahun *</label><input id="tahun" required type="number" min="1980" max="2027" placeholder="2020"></div>
+<div><label for="tahun">Tahun *</label><input id="tahun" required type="number" min="1980" max="2026" placeholder="2020"></div>
 <div><label for="harga">Harga yang diminta *</label><input id="harga" required placeholder="Contoh: 150 juta"></div>
 </div>
+<label for="foto">Foto mobil (opsional)</label>
+<input id="foto" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="fotoHelp fotoStatus">
+<p class="field-help" id="fotoHelp">Pilih maksimal 8 foto JPG, PNG, atau WebP; ukuran maksimal 10 MB per foto.</p>
+<p class="photo-status" id="fotoStatus" role="status" aria-live="polite">Foto hanya ditampilkan sebagai pratinjau di perangkat ini. Lampirkan manual di WhatsApp setelah formulir dikirim.</p>
+<div class="photo-preview" id="fotoPreview" aria-label="Pratinjau foto yang dipilih" hidden></div>
 <label for="detail">Keterangan mobil</label><textarea id="detail" placeholder="Warna, transmisi, kilometer, kondisi, pajak, dan informasi lainnya"></textarea>
 <div class="note">Setelah menekan tombol kirim, WhatsApp admin akan terbuka dengan data Anda. Silakan kirim pesan tersebut dan lampirkan foto mobil melalui WhatsApp.</div>
 <button class="button" type="submit">Kirim Pendaftaran via WhatsApp</button>
@@ -128,14 +142,84 @@ footer{text-align:center;color:#778594;font-size:13px;padding:22px}
 </div>
 <div class="share-status" id="shareStatus" role="status" aria-live="polite" hidden></div>
 <script>
+const sellerForm=document.getElementById('sellerForm');
+const phoneInput=document.getElementById('wa');
+const yearInput=document.getElementById('tahun');
+const photoInput=document.getElementById('foto');
+const photoStatus=document.getElementById('fotoStatus');
+const photoPreview=document.getElementById('fotoPreview');
+const maxPhotoCount=8;
+const maxPhotoSize=10*1024*1024;
+let photoPreviewUrls=[];
+yearInput.max=new Date().getFullYear();
+
+function normalizeIndonesianPhone(value){
+ const digits=value.replace(/\D/g,'');
+ const international=digits.startsWith('0')?'62'+digits.slice(1):digits;
+ return /^628\d{7,11}$/.test(international)?international:'';
+}
+phoneInput.addEventListener('input',function(){
+ const value=this.value.trim();
+ this.setCustomValidity(value&&!normalizeIndonesianPhone(value)
+  ?'Masukkan nomor WhatsApp Indonesia yang valid, misalnya 0812xxxxxxxx atau +62812xxxxxxxx.'
+  :'');
+});
+
+photoInput.addEventListener('change',function(){
+ photoPreviewUrls.forEach(url=>URL.revokeObjectURL(url));
+ photoPreviewUrls=[];
+ photoPreview.replaceChildren();
+ photoPreview.hidden=true;
+ photoStatus.classList.remove('error');
+ const files=Array.from(this.files);
+ let error='';
+ if(files.length>maxPhotoCount){
+  error='Pilih maksimal 8 foto.';
+ }else if(files.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type))){
+  error='Gunakan foto berformat JPG, PNG, atau WebP.';
+ }else if(files.some(file=>file.size>maxPhotoSize)){
+  error='Ukuran setiap foto maksimal 10 MB.';
+ }
+ this.setCustomValidity(error);
+ if(error){
+  photoStatus.textContent=error;
+  photoStatus.classList.add('error');
+  return;
+ }
+ if(!files.length){
+  photoStatus.textContent='Foto hanya ditampilkan sebagai pratinjau di perangkat ini. Lampirkan manual di WhatsApp setelah formulir dikirim.';
+  return;
+ }
+ photoStatus.textContent=files.length+' foto siap dipratinjau. Foto tidak ikut terunggah; lampirkan manual di WhatsApp.';
+ files.forEach(file=>{
+  const url=URL.createObjectURL(file);
+  photoPreviewUrls.push(url);
+  const figure=document.createElement('figure');
+  const image=document.createElement('img');
+  image.src=url;
+  image.alt='Pratinjau '+file.name;
+  const caption=document.createElement('figcaption');
+  caption.textContent=file.name;
+  figure.append(image,caption);
+  photoPreview.appendChild(figure);
+ });
+ photoPreview.hidden=false;
+});
+
 document.getElementById('sellerForm').addEventListener('submit',function(e){
  e.preventDefault();
  const val=id=>document.getElementById(id).value.trim();
+ const normalizedPhone=normalizeIndonesianPhone(val('wa'));
+ if(!normalizedPhone){
+  phoneInput.setCustomValidity('Masukkan nomor WhatsApp Indonesia yang valid, misalnya 0812xxxxxxxx atau +62812xxxxxxxx.');
+  phoneInput.reportValidity();
+  return;
+ }
  const pesan=[
   'Halo Admin Lapak Mobil Bekas, saya ingin mendaftarkan mobil untuk dijual.',
   '',
   'Nama: '+val('nama'),
-  'WhatsApp penjual: '+val('wa'),
+  'WhatsApp penjual: +'+normalizedPhone,
   'Lokasi: '+val('lokasi'),
   'Merek: '+val('merek'),
   'Tipe/model: '+val('model'),
@@ -143,7 +227,9 @@ document.getElementById('sellerForm').addEventListener('submit',function(e){
   'Harga: '+val('harga'),
   'Keterangan: '+(val('detail')||'-'),
   '',
-  'Saya akan mengirimkan foto mobil melalui WhatsApp.'
+  photoInput.files.length
+   ?'Saya memilih '+photoInput.files.length+' foto. Saya akan melampirkannya secara manual di WhatsApp.'
+   :'Saya akan mengirimkan foto mobil melalui WhatsApp.'
  ].join('\n');
  window.open('https://wa.me/6281318698663?text='+encodeURIComponent(pesan),'_blank');
 });
