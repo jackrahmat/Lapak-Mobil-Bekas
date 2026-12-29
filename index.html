@@ -33,6 +33,12 @@
     .brand small { display:block; color:var(--muted); font-size:10px; font-weight:400; }
     .nav-links { display:flex; align-items:center; gap:16px; }
     .nav-links a { text-decoration:none; font-size:14px; font-weight:700; }
+    .share-wrap { position:relative; }
+    .share-button { min-width:42px; width:42px; height:42px; padding:0; border:1px solid var(--line); border-radius:50%; background:#fff; color:var(--navy); font-size:18px; cursor:pointer; }
+    .share-menu { position:absolute; right:0; top:52px; width:210px; display:none; padding:8px; border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:0 14px 34px #12304724; }
+    .share-menu.open { display:grid; gap:3px; }
+    .share-menu button { width:100%; height:42px; border:0; border-radius:8px; background:#fff; color:var(--ink); text-align:left; padding:0 12px; cursor:pointer; font-size:13px; }
+    .share-menu button:hover { background:#edf4f5; }
     .button { border:0; border-radius:9px; padding:12px 17px; background:var(--green); color:#fff; text-decoration:none; font-size:14px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; }
     .button:hover { background:var(--green-dark); }
     .button.light { background:#fff; color:var(--navy); }
@@ -52,7 +58,9 @@
     .section-head p { margin:5px 0 0; color:var(--muted); }
     .model-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
     .model-card { position:relative; min-height:340px; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 8px 24px #1230470b; }
-    .model-visual { height:230px; display:grid; place-items:center; background:linear-gradient(135deg,#edf4f5,#dfeaec); color:#1b4965; font-size:82px; }
+    .model-visual { position:relative; height:230px; overflow:hidden; background:linear-gradient(135deg,#edf4f5,#dfeaec); }
+    .model-visual img { width:100%; height:100%; display:block; object-fit:cover; }
+    .model-visual.fallback { display:grid; place-items:center; color:#1b4965; font-size:82px; }
     .model-card::after { content:""; position:absolute; inset:0 0 auto; height:230px; background:linear-gradient(180deg,#102a3e00 58%,#102a3e52 100%); pointer-events:none; }
     .priority { position:absolute; z-index:2; right:12px; top:12px; padding:6px 9px; border-radius:20px; background:#fff; color:var(--green-dark); font-size:11px; font-weight:800; box-shadow:0 4px 12px #12304720; }
     .model-info { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:17px; }
@@ -137,6 +145,16 @@
       <div class="nav-links">
         <a href="#prioritas">Unit Prioritas</a>
         <a class="button" href="#form-jual">Isi Data Mobil</a>
+        <div class="share-wrap">
+          <button class="share-button" id="shareButton" type="button" aria-label="Bagikan website" aria-expanded="false" title="Bagikan">↗</button>
+          <div class="share-menu" id="shareMenu" aria-label="Pilihan bagikan">
+            <button type="button" data-share="native">Bagikan...</button>
+            <button type="button" data-share="whatsapp">WhatsApp</button>
+            <button type="button" data-share="facebook">Facebook</button>
+            <button type="button" data-share="telegram">Telegram</button>
+            <button type="button" data-share="copy">Salin tautan</button>
+          </div>
+        </div>
       </div>
     </nav>
   </header>
@@ -168,37 +186,37 @@
       <div class="model-grid">
         <article class="model-card">
           <span class="priority">Prioritas 1</span>
-          <div class="model-visual" aria-label="Toyota Avanza">🚙</div>
+          <div class="model-visual"><img src="https://loremflickr.com/900/600/Toyota,Avanza/all?lock=11" alt="Foto Toyota Avanza" loading="lazy"></div>
           <div class="model-info"><div><h3>Avanza</h3><span>Toyota · MPV</span></div><button class="button offer-model" type="button" data-model="Toyota Avanza">Pilih Avanza</button></div>
         </article>
         <article class="model-card">
           <span class="priority">Prioritas 2</span>
-          <div class="model-visual" aria-label="Toyota Innova Reborn">🚐</div>
+          <div class="model-visual"><img src="https://loremflickr.com/900/600/Toyota,Innova,Reborn/all?lock=12" alt="Foto Toyota Innova Reborn" loading="lazy"></div>
           <div class="model-info"><div><h3>Innova Reborn</h3><span>Toyota · MPV</span></div><button class="button offer-model" type="button" data-model="Toyota Innova Reborn">Pilih Innova</button></div>
         </article>
         <article class="model-card">
           <span class="priority">Prioritas 3</span>
-          <div class="model-visual" aria-label="Toyota Fortuner">🚙</div>
+          <div class="model-visual"><img src="https://loremflickr.com/900/600/Toyota,Fortuner/all?lock=13" alt="Foto Toyota Fortuner" loading="lazy"></div>
           <div class="model-info"><div><h3>Fortuner</h3><span>Toyota · SUV</span></div><button class="button offer-model" type="button" data-model="Toyota Fortuner">Pilih Fortuner</button></div>
         </article>
         <article class="model-card">
           <span class="priority">Prioritas 4</span>
-          <div class="model-visual" aria-label="Mitsubishi Xpander">🚗</div>
+          <div class="model-visual"><img src="https://loremflickr.com/900/600/Mitsubishi,Xpander/all?lock=14" alt="Foto Mitsubishi Xpander" loading="lazy"></div>
           <div class="model-info"><div><h3>Xpander</h3><span>Mitsubishi · MPV</span></div><button class="button offer-model" type="button" data-model="Mitsubishi Xpander">Pilih Xpander</button></div>
         </article>
         <article class="model-card">
           <span class="priority">Prioritas 5</span>
-          <div class="model-visual" aria-label="Honda HR-V">🚙</div>
+          <div class="model-visual"><img src="https://loremflickr.com/900/600/Honda,HR-V/all?lock=15" alt="Foto Honda HR-V" loading="lazy"></div>
           <div class="model-info"><div><h3>HR-V</h3><span>Honda · SUV</span></div><button class="button offer-model" type="button" data-model="Honda HR-V">Pilih HR-V</button></div>
         </article>
         <article class="model-card">
           <span class="priority">Prioritas 6</span>
-          <div class="model-visual" aria-label="Honda CR-V">🚘</div>
+          <div class="model-visual"><img src="https://loremflickr.com/900/600/Honda,CR-V/all?lock=16" alt="Foto Honda CR-V" loading="lazy"></div>
           <div class="model-info"><div><h3>CR-V</h3><span>Honda · SUV</span></div><button class="button offer-model" type="button" data-model="Honda CR-V">Pilih CR-V</button></div>
         </article>
         <article class="model-card">
           <span class="priority">Prioritas 7</span>
-          <div class="model-visual" aria-label="Suzuki Ertiga">🚐</div>
+          <div class="model-visual"><img src="https://loremflickr.com/900/600/Suzuki,Ertiga/all?lock=17" alt="Foto Suzuki Ertiga" loading="lazy"></div>
           <div class="model-info"><div><h3>Ertiga</h3><span>Suzuki · MPV</span></div><button class="button offer-model" type="button" data-model="Suzuki Ertiga">Pilih Ertiga</button></div>
         </article>
       </div>
@@ -266,6 +284,67 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('.model-visual img').forEach(image => {
+      image.addEventListener('error', () => {
+        const visual = image.parentElement;
+        visual.classList.add('fallback');
+        visual.innerHTML = '<span aria-hidden="true">🚘</span>';
+      });
+    });
+
+    const shareButton = document.getElementById('shareButton');
+    const shareMenu = document.getElementById('shareMenu');
+    const pageUrl = window.location.href;
+    const pageTitle = document.title;
+
+    shareButton.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: pageTitle, text: 'Lapak Mobil Bekas - siap membeli mobil Anda', url: pageUrl });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      const open = shareMenu.classList.toggle('open');
+      shareButton.setAttribute('aria-expanded', String(open));
+    });
+
+    shareMenu.addEventListener('click', async event => {
+      const option = event.target.closest('[data-share]');
+      if (!option) return;
+      const type = option.dataset.share;
+      const encodedUrl = encodeURIComponent(pageUrl);
+      const encodedText = encodeURIComponent(pageTitle + ' - Lapak Mobil Bekas');
+
+      if (type === 'native' && navigator.share) {
+        await navigator.share({ title: pageTitle, text: 'Lapak Mobil Bekas - siap membeli mobil Anda', url: pageUrl });
+      } else if (type === 'native') {
+        await navigator.clipboard.writeText(pageUrl);
+        option.textContent = 'Tautan tersalin';
+        setTimeout(() => { option.textContent = 'Bagikan...'; }, 1600);
+      } else if (type === 'whatsapp') {
+        window.open('https://wa.me/?text=' + encodedText + '%20' + encodedUrl, '_blank', 'noopener');
+      } else if (type === 'facebook') {
+        window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl, '_blank', 'noopener');
+      } else if (type === 'telegram') {
+        window.open('https://t.me/share/url?url=' + encodedUrl + '&text=' + encodedText, '_blank', 'noopener');
+      } else if (type === 'copy') {
+        await navigator.clipboard.writeText(pageUrl);
+        option.textContent = 'Tautan tersalin';
+        setTimeout(() => { option.textContent = 'Salin tautan'; }, 1600);
+      }
+      shareMenu.classList.remove('open');
+      shareButton.setAttribute('aria-expanded', 'false');
+    });
+
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.share-wrap')) {
+        shareMenu.classList.remove('open');
+        shareButton.setAttribute('aria-expanded', 'false');
+      }
+    });
 
     document.querySelectorAll('.offer-model').forEach(button => {
       button.addEventListener('click', () => {
