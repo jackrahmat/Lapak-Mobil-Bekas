@@ -4,238 +4,115 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123047">
-  <meta name="description" content="Temukan mobil bekas pilihan di Jabodetabek atau pasang iklan mobil Anda bersama Lapak Mobil Bekas.">
-  <title>Lapak Mobil Bekas | Marketplace Mobil Bekas Jabodetabek</title>
+  <meta name="description" content="Lapak Mobil Bekas sedang mencari Avanza, Veloz, Innova, Fortuner, Xpander, HR-V, CR-V, Ertiga, Mobilio, dan Xenia. Tawarkan unit Anda melalui WhatsApp.">
+  <title>Mobil yang Kami Cari | Lapak Mobil Bekas</title>
   <link rel="canonical" href="https://jackrahmat.github.io/Lapak-Mobil-Bekas/">
-  <meta property="og:title" content="Lapak Mobil Bekas">
-  <meta property="og:description" content="Cari mobil bekas pilihan atau jual mobil Anda dengan bantuan Lapak Mobil Bekas.">
+  <meta property="og:title" content="Mobil yang Kami Cari | Lapak Mobil Bekas">
+  <meta property="og:description" content="Lihat model mobil bekas yang sedang menjadi prioritas pencarian Lapak Mobil Bekas.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://jackrahmat.github.io/Lapak-Mobil-Bekas/assets/penjual-lapak-mobil.webp">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>🚘</text></svg>">
   <style>
-    :root{--navy:#123047;--navy-2:#1b4965;--green:#16885a;--green-dark:#116a47;--ink:#172b3a;--muted:#687b89;--bg:#f4f7f8;--line:#dde7eb;--white:#fff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}button,input,select,textarea{font:inherit}img{max-width:100%}a{color:inherit}.wrap{max-width:1180px;margin:auto;padding-inline:20px}
-    .topbar{background:#0d2638;color:#dce9ef;font-size:12px}.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:34px}.topbar a{text-decoration:none}
-    header{position:sticky;top:0;z-index:8;background:var(--white);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:19px;font-weight:800}.logo{width:42px;height:42px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:22px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400}.nav-links{display:flex;align-items:center;gap:26px}.nav-links a{text-decoration:none;font-size:14px;font-weight:700}.nav-links a:hover{color:var(--green)}.nav-actions{display:flex;gap:9px}.button{border:0;border-radius:9px;padding:12px 17px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.button:hover{background:var(--green-dark)}.button.outline{background:#fff;color:var(--green);border:1px solid #a9cbbd}.button.light{background:#fff;color:var(--navy)}.menu-button{display:none;border:0;background:none;font-size:24px}
-    .hero{background:linear-gradient(120deg,#102a3e 0%,#1b4b65 100%);color:#fff;padding:42px 0}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:30px;align-items:center}.hero h1{font-size:44px;line-height:1.12;margin:0 0 12px;max-width:700px}.hero h1 span{color:#74d8a9}.hero p{max-width:650px;margin:0;color:#d8e8ef}.hero-aside{border:1px solid #ffffff35;background:#ffffff12;border-radius:16px;padding:18px}.hero-aside strong{display:block;font-size:18px}.hero-aside p{font-size:13px;margin:5px 0 14px}
-    .search-box{margin-top:-30px;position:relative;z-index:3}.search-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 14px 38px #12304718;display:grid;grid-template-columns:1.7fr 1fr 1fr auto;gap:10px}.search-panel label{position:absolute;width:1px;height:1px;overflow:hidden}.search-field{position:relative}.search-field input,.search-field select{height:48px;width:100%;border:1px solid #cbd9df;border-radius:9px;padding:0 12px 0 40px;background:#fff;color:var(--ink)}.search-field select{padding-left:12px}.search-field .icon{position:absolute;left:13px;top:13px;color:var(--muted)}.search-panel .button{height:48px;padding-inline:21px}
-    main{padding-top:44px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section-head h2{margin:0;font-size:27px}.section-head p{margin:4px 0 0;color:var(--muted)}.text-link{color:var(--green);font-weight:800;text-decoration:none;font-size:14px}
-    .categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px}.category{border:1px solid var(--line);border-radius:30px;background:#fff;padding:9px 15px;color:var(--ink);cursor:pointer;white-space:nowrap}.category.active{background:#e7f5ed;border-color:#87bea5;color:var(--green-dark);font-weight:800}
-    .listings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}.listing{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}.listing:hover{transform:translateY(-3px);box-shadow:0 12px 28px #12304712}.listing-photo{height:205px;background:linear-gradient(135deg,#d8e8e6,#e9eff1);position:relative;overflow:hidden;display:grid;place-items:center}.listing-art{font-size:94px;filter:drop-shadow(0 10px 5px #12304725)}.listing-badge{position:absolute;left:12px;top:12px;background:#fff;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}.listing-heart{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#fffffff2;color:#526774;cursor:pointer;font-size:18px}.listing-body{padding:16px}.listing-body h3{font-size:18px;margin:0 0 3px}.listing-price{color:var(--green-dark);font-size:20px;font-weight:800;margin:8px 0}.listing-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12px}.listing-location{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #edf1f3;color:var(--muted);font-size:12px}.listing-location b{color:var(--ink)}
-    .empty-state{display:none;grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #bfcfd6;border-radius:14px;padding:35px}.empty-state.show{display:block}
-    .trust{margin:44px 0}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.trust-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.trust-icon{width:38px;height:38px;border-radius:10px;background:#e7f5ed;display:grid;place-items:center;color:var(--green);font-weight:800}.trust-item h3{font-size:15px;margin:10px 0 4px}.trust-item p{margin:0;color:var(--muted);font-size:13px}
-    .sell-strip{margin:44px 0;background:var(--navy);border-radius:18px;color:#fff;padding:36px 38px;display:flex;align-items:center;justify-content:space-between;gap:24px}.sell-strip h2{margin:0 0 5px;font-size:29px}.sell-strip p{margin:0;color:#d5e3ea}.sell-strip .button{flex:none}
-    .seller-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin:44px 0}.seller-info{background:linear-gradient(145deg,#edf7f1,#f8fbfa);border:1px solid #d6e8df;border-radius:16px;padding:28px}.seller-info h2{margin:0 0 8px;font-size:27px}.seller-info>p{color:var(--muted);margin:0 0 18px}.step{display:flex;gap:12px;margin:14px 0}.step-num{flex:0 0 32px;height:32px;border-radius:50%;background:#d6eee2;color:var(--green-dark);display:grid;place-items:center;font-weight:800}.step p{margin:2px 0;color:var(--muted);font-size:13px}.form-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}.form-panel h2{margin:0 0 4px}.form-panel>p{margin:0 0 16px;color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label.field-label{display:block;font-weight:800;font-size:13px;margin:10px 0 5px}.field-label span{color:#bd2f2f}input,select,textarea{width:100%;border:1px solid #cad7de;border-radius:8px;padding:11px 12px;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus,textarea:focus{outline:3px solid #d3eee2;border-color:var(--green)}textarea{min-height:82px;resize:vertical}.form-full{grid-column:1/-1}.form-note{background:#eff7f3;border-radius:8px;padding:10px;color:var(--muted);font-size:12px;margin:14px 0}.photo-preview{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.photo-preview[hidden]{display:none}.photo-preview figure{margin:0}.photo-preview img{width:100%;height:78px;object-fit:cover;border-radius:7px}.photo-preview figcaption{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.photo-status{font-size:12px;color:var(--muted);margin:6px 0}.photo-status.error{color:#b42318}
-    footer{background:#0d2638;color:#c9d6de;padding:28px 0}.footer-grid{display:flex;justify-content:space-between;gap:20px}.footer-grid p{margin:5px 0 0;font-size:12px}.footer-links{display:flex;gap:18px;font-size:13px}.footer-links a{text-decoration:none}
-    .share-modal[hidden]{display:none}.share-modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px}.share-backdrop{position:absolute;inset:0;border:0;background:#071321b8}.share-card{position:relative;width:min(520px,100%);padding:24px;border-radius:16px;background:#fff}.share-head{display:flex;justify-content:space-between}.share-head h2{margin:0}.share-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.share-close{width:36px;height:36px;border:0;border-radius:50%;background:#eef2f5;cursor:pointer;font-size:22px}.share-options{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}.share-option{border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 4px;display:grid;gap:5px;place-items:center;font-size:11px;cursor:pointer}.share-status{position:fixed;z-index:40;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:8px;padding:10px 14px}.share-status[hidden]{display:none}
-    @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-aside{display:none}.hero h1{font-size:38px}.search-panel{grid-template-columns:1fr 1fr}.search-panel .button{grid-column:1/-1}.listings{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-grid{grid-template-columns:repeat(2,1fr)}.seller-layout{grid-template-columns:1fr}.nav-links{display:none}.menu-button{display:block}}
-    @media(max-width:620px){.topbar{display:none}.nav{height:62px}.brand{font-size:16px}.brand small{display:none}.nav-actions .outline{display:none}.nav-actions .button{padding:10px 12px}.hero{padding:32px 0}.hero h1{font-size:32px}.hero p{font-size:14px}.search-box{margin-top:-20px}.search-panel{grid-template-columns:1fr}.search-panel .button{grid-column:auto}.section-head h2,.seller-info h2{font-size:23px}.section-head p{font-size:13px}.listings{grid-template-columns:1fr}.listing-photo{height:220px}.trust-grid{grid-template-columns:1fr}.sell-strip{align-items:flex-start;flex-direction:column;padding:26px}.sell-strip h2{font-size:24px}.form-grid{grid-template-columns:1fr}.form-full{grid-column:auto}.photo-preview{grid-template-columns:repeat(2,1fr)}.footer-grid{flex-direction:column}.footer-links{flex-wrap:wrap}.share-options{grid-template-columns:repeat(3,1fr)}}
+    :root{--navy:#123047;--navy2:#1b4965;--green:#16885a;--green-dark:#116a47;--ink:#172b3a;--muted:#687b89;--bg:#f4f7f8;--line:#dde7eb;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}button,input,select{font:inherit}a{color:inherit}.wrap{max-width:1160px;margin:auto;padding-inline:20px}
+    .topbar{background:#0d2638;color:#dce9ef;font-size:12px}.topbar .wrap{height:34px;display:flex;justify-content:space-between;align-items:center}.topbar a{text-decoration:none}
+    header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;text-decoration:none}.logo{width:42px;height:42px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:22px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400}.nav a:not(.brand){text-decoration:none;font-size:14px;font-weight:700}.button{border:0;border-radius:9px;padding:12px 17px;background:var(--green);color:#fff;text-decoration:none;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}.button:hover{background:var(--green-dark)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#102a3ef2,#1b4965df),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center 55%/cover;color:#fff;padding:68px 0 88px}.hero-content{max-width:760px}.eyebrow{display:inline-block;padding:6px 11px;border-radius:30px;background:#ffffff1e;border:1px solid #ffffff35;color:#dff5e9;font-size:12px;font-weight:700}.hero h1{font-size:clamp(35px,5.5vw,58px);line-height:1.08;margin:18px 0 14px;max-width:740px}.hero h1 span{color:#78d7a8}.hero p{max-width:610px;margin:0;color:#dbe8ef;font-size:16px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.button.light{background:#fff;color:var(--navy)}.hero-note{margin-top:18px;font-size:12px;color:#c9dae3}
+    .search-wrap{position:relative;margin-top:-34px;z-index:2}.search-panel{display:grid;grid-template-columns:1.3fr 1fr auto;gap:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 38px #12304718}.search-field{position:relative}.search-field input,.search-field select{width:100%;height:48px;border:1px solid #cbd9df;border-radius:9px;padding:0 12px;color:var(--ink);background:#fff}.search-panel .button{height:48px;padding-inline:22px}
+    main{padding-top:44px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:19px}.section-head h2{font-size:27px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}.count{font-size:13px;color:var(--muted)}
+    .model-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.model-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}.model-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #12304714}.model-card[hidden]{display:none}.model-photo{height:185px;position:relative;overflow:hidden;background:linear-gradient(135deg,#d8e8e6,#e9eff1);display:grid;place-items:center}.model-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.model-card:hover .model-photo img{transform:scale(1.04)}.photo-fallback{display:none;font-size:78px;filter:drop-shadow(0 9px 4px #12304724)}.model-photo img[hidden]+.photo-fallback{display:block}.photo-label{position:absolute;left:10px;bottom:10px;padding:5px 8px;background:#102a3edb;color:#fff;border-radius:6px;font-size:10px}.priority{position:absolute;right:10px;top:10px;padding:5px 8px;background:#fff;border-radius:20px;color:var(--green-dark);font-size:10px;font-weight:800}.model-info{padding:14px}.model-type{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}.model-info h3{margin:3px 0 11px;font-size:18px}.model-info .button{width:100%;padding:10px;font-size:13px}
+    .empty-state{display:none;grid-column:1/-1;padding:35px;background:#fff;border:1px dashed #bfcfd6;border-radius:14px;text-align:center;color:var(--muted)}.empty-state.show{display:block}
+    .how{margin:48px 0 54px}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px}.how-number{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e4f5eb;color:var(--green-dark);font-weight:800}.how-item h3{font-size:16px;margin:12px 0 4px}.how-item p{margin:0;color:var(--muted);font-size:13px}
+    .contact{margin:0 0 50px;padding:30px;background:linear-gradient(125deg,var(--navy),var(--navy2));border-radius:17px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:22px}.contact h2{margin:0 0 5px;font-size:25px}.contact p{margin:0;color:#d6e4ec;font-size:14px}.contact .button{flex:none}
+    footer{background:#0d2638;color:#c9d6de;padding:24px 0}.footer{display:flex;justify-content:space-between;align-items:center;gap:16px}.footer p{margin:0;font-size:12px}.footer a{font-size:13px;text-decoration:none}
+    @media(max-width:950px){.model-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.model-photo{height:175px}}
+    @media(max-width:680px){.topbar{display:none}.nav{height:62px}.brand{font-size:16px}.brand small{display:none}.nav>a:not(.brand){font-size:12px!important}.nav .button{padding:10px 12px}.hero{padding:48px 0 69px}.hero p{font-size:14px}.search-panel{grid-template-columns:1fr}.search-panel .button{width:100%}.section-head{align-items:flex-start;flex-direction:column}.section-head h2{font-size:24px}.model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.model-photo{height:140px}.model-info{padding:11px}.model-info h3{font-size:16px}.photo-label{font-size:9px}.how-grid{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column;padding:24px}.contact h2{font-size:22px}.footer{align-items:flex-start;flex-direction:column}}
+    @media(max-width:380px){.wrap{padding-inline:14px}.model-photo{height:120px}.model-info h3{font-size:14px}.model-info .button{font-size:11px;padding:9px 5px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   </style>
 </head>
 <body>
-  <div class="topbar"><div class="wrap"><span>Marketplace mobil bekas · Jabodetabek</span><a href="https://wa.me/6281318698663" target="_blank" rel="noopener">Bantuan admin: 0813-1869-8663</a></div></div>
-  <header>
-    <nav class="wrap nav" aria-label="Navigasi utama">
-      <a class="brand" href="#"><span class="logo" aria-hidden="true">🚘</span><span>Lapak Mobil Bekas<small>Belanja · Jual · Aman</small></span></a>
-      <div class="nav-links"><a href="#mobil">Cari Mobil</a><a href="#alur">Cara Kerja</a><a href="#jual">Jual Mobil</a></div>
-      <div class="nav-actions"><button class="button outline" id="openShare" type="button">Bagikan</button><a class="button" href="#jual">Jual Mobil</a></div>
-    </nav>
-  </header>
+  <div class="topbar"><div class="wrap"><span>Prioritas pencarian mobil bekas · Jabodetabek</span><a href="https://wa.me/6281318698663" target="_blank" rel="noopener">WhatsApp: 0813-1869-8663</a></div></div>
+  <header><nav class="wrap nav" aria-label="Navigasi utama">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true">🚘</span><span>Lapak Mobil Bekas<small>Mencari unit pilihan Anda</small></span></a>
+    <a href="#dicari">Mobil yang dicari</a>
+    <a class="button" href="https://wa.me/6281318698663?text=Halo%20Lapak%20Mobil%20Bekas%2C%20saya%20ingin%20menawarkan%20mobil." target="_blank" rel="noopener">Tawarkan Mobil</a>
+  </nav></header>
 
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div><h1>Temukan mobil bekas yang <span>tepat untukmu.</span></h1><p>Jelajahi pilihan mobil bekas, bandingkan harga, dan hubungi admin untuk verifikasi unit di wilayah Jabodetabek.</p></div>
-      <div class="hero-aside"><strong>Jual lebih mudah</strong><p>Isi satu formulir singkat dan dapatkan bantuan pemasangan iklan dari admin.</p><a class="button light" href="#jual">Mulai Jual Mobil</a></div>
-    </div>
-  </section>
+  <section class="hero"><div class="wrap hero-content">
+    <span class="eyebrow">SEDANG KAMI CARI</span>
+    <h1>Punya mobil yang masuk <span>daftar incaran kami?</span></h1>
+    <p>Kami sedang mencari mobil bekas pilihan untuk dibeli. Cek model yang menjadi prioritas, lalu kirim informasi unit Anda langsung ke tim kami.</p>
+    <div class="hero-actions"><a class="button" href="#dicari">Lihat Mobil Prioritas ↓</a><a class="button light" href="https://wa.me/6281318698663?text=Halo%20Lapak%20Mobil%20Bekas%2C%20saya%20ingin%20menawarkan%20mobil." target="_blank" rel="noopener">Hubungi via WhatsApp</a></div>
+    <div class="hero-note">Foto kendaraan merupakan ilustrasi. Model, tahun, dan kondisi unit tetap akan dikonfirmasi.</div>
+  </div></section>
 
-  <div class="search-box"><div class="wrap"><div class="search-panel" role="search">
-    <div class="search-field"><label for="searchText">Kata kunci</label><span class="icon" aria-hidden="true">⌕</span><input id="searchText" type="search" placeholder="Cari merek atau model"></div>
-    <div class="search-field"><label for="searchLocation">Lokasi</label><select id="searchLocation"><option value="">Semua lokasi</option><option>Jakarta</option><option>Bogor</option><option>Depok</option><option>Tangerang</option><option>Bekasi</option></select></div>
-    <div class="search-field"><label for="searchBudget">Harga</label><select id="searchBudget"><option value="">Semua harga</option><option value="150">Di bawah Rp 150 juta</option><option value="300">Rp 150–300 juta</option><option value="301">Di atas Rp 300 juta</option></select></div>
-    <button class="button" id="searchButton" type="button">Cari Mobil</button>
-  </div></div></div>
+  <div class="wrap search-wrap"><div class="search-panel" role="search">
+    <div class="search-field"><label for="modelSearch" hidden>Cari model mobil</label><input id="modelSearch" type="search" placeholder="Cari model, contoh: Avanza atau CR-V" autocomplete="off"></div>
+    <div class="search-field"><label for="typeFilter" hidden>Pilih jenis mobil</label><select id="typeFilter"><option value="">Semua jenis mobil</option><option value="MPV">MPV</option><option value="SUV">SUV</option></select></div>
+    <button class="button" id="searchButton" type="button">Cari Model</button>
+  </div></div>
 
-  <main class="wrap" id="mobil">
-    <div class="section-head"><div><h2>Mobil pilihan</h2><p>Contoh tampilan katalog — unit dan harga perlu dikonfirmasi admin.</p></div><a class="text-link" href="#jual">Jual mobil Anda →</a></div>
-    <div class="categories" aria-label="Kategori mobil"><button class="category active" type="button" data-category="Semua">Semua</button><button class="category" type="button" data-category="City Car">City Car</button><button class="category" type="button" data-category="MPV">MPV</button><button class="category" type="button" data-category="SUV">SUV</button><button class="category" type="button" data-category="Sedan">Sedan</button></div>
-    <div class="listings" id="listingGrid">
-      <article class="listing" data-name="Toyota Avanza G" data-location="Bekasi" data-price="170" data-category="MPV">
-        <div class="listing-photo"><span class="listing-art" aria-hidden="true">🚘</span><span class="listing-badge">Contoh listing</span><button class="listing-heart" type="button" aria-label="Simpan mobil">♡</button></div>
-        <div class="listing-body"><h3>Toyota Avanza G 1.5</h3><div class="listing-meta"><span>2021</span><span>Automatic</span><span>42.000 km</span></div><div class="listing-price">Rp 170 juta</div><div class="listing-location"><span>📍 Bekasi</span><b>Hubungi admin</b></div></div>
-      </article>
-      <article class="listing" data-name="Honda Brio Satya E" data-location="Jakarta" data-price="145" data-category="City Car">
-        <div class="listing-photo"><span class="listing-art" aria-hidden="true">🚗</span><span class="listing-badge">Contoh listing</span><button class="listing-heart" type="button" aria-label="Simpan mobil">♡</button></div>
-        <div class="listing-body"><h3>Honda Brio Satya E</h3><div class="listing-meta"><span>2022</span><span>Manual</span><span>28.000 km</span></div><div class="listing-price">Rp 145 juta</div><div class="listing-location"><span>📍 Jakarta Selatan</span><b>Hubungi admin</b></div></div>
-      </article>
-      <article class="listing" data-name="Toyota Fortuner VRZ" data-location="Depok" data-price="500" data-category="SUV">
-        <div class="listing-photo"><span class="listing-art" aria-hidden="true">🚙</span><span class="listing-badge">Contoh listing</span><button class="listing-heart" type="button" aria-label="Simpan mobil">♡</button></div>
-        <div class="listing-body"><h3>Toyota Fortuner VRZ</h3><div class="listing-meta"><span>2022</span><span>Automatic</span><span>35.000 km</span></div><div class="listing-price">Rp 500 juta</div><div class="listing-location"><span>📍 Depok</span><b>Hubungi admin</b></div></div>
-      </article>
-      <article class="listing" data-name="Honda Civic Turbo" data-location="Tangerang" data-price="365" data-category="Sedan">
-        <div class="listing-photo"><span class="listing-art" aria-hidden="true">🚘</span><span class="listing-badge">Contoh listing</span><button class="listing-heart" type="button" aria-label="Simpan mobil">♡</button></div>
-        <div class="listing-body"><h3>Honda Civic Turbo</h3><div class="listing-meta"><span>2021</span><span>Automatic</span><span>31.000 km</span></div><div class="listing-price">Rp 365 juta</div><div class="listing-location"><span>📍 Tangerang</span><b>Hubungi admin</b></div></div>
-      </article>
-      <article class="listing" data-name="Suzuki Ertiga GL" data-location="Bogor" data-price="185" data-category="MPV">
-        <div class="listing-photo"><span class="listing-art" aria-hidden="true">🚗</span><span class="listing-badge">Contoh listing</span><button class="listing-heart" type="button" aria-label="Simpan mobil">♡</button></div>
-        <div class="listing-body"><h3>Suzuki Ertiga GL</h3><div class="listing-meta"><span>2020</span><span>Manual</span><span>51.000 km</span></div><div class="listing-price">Rp 185 juta</div><div class="listing-location"><span>📍 Bogor</span><b>Hubungi admin</b></div></div>
-      </article>
-      <article class="listing" data-name="Wuling Almaz RS" data-location="Bekasi" data-price="260" data-category="SUV">
-        <div class="listing-photo"><span class="listing-art" aria-hidden="true">🚙</span><span class="listing-badge">Contoh listing</span><button class="listing-heart" type="button" aria-label="Simpan mobil">♡</button></div>
-        <div class="listing-body"><h3>Wuling Almaz RS</h3><div class="listing-meta"><span>2022</span><span>Automatic</span><span>22.000 km</span></div><div class="listing-price">Rp 260 juta</div><div class="listing-location"><span>📍 Bekasi</span><b>Hubungi admin</b></div></div>
-      </article>
-      <div class="empty-state" id="emptyState"><h3>Mobil tidak ditemukan</h3><p>Coba kata kunci, lokasi, atau rentang harga lain.</p></div>
-    </div>
-
-    <section class="trust" id="alur"><div class="section-head"><div><h2>Belanja dengan lebih percaya diri</h2><p>Tahapan sederhana dari pencarian hingga kendaraan diperiksa.</p></div></div><div class="trust-grid">
-      <div class="trust-item"><div class="trust-icon">✓</div><h3>Data diperiksa</h3><p>Admin membantu memverifikasi detail dan foto unit.</p></div>
-      <div class="trust-item"><div class="trust-icon">💬</div><h3>Langsung terhubung</h3><p>Tanya kondisi mobil melalui WhatsApp admin.</p></div>
-      <div class="trust-item"><div class="trust-icon">⌖</div><h3>Jangkauan lokal</h3><p>Unit dari wilayah Jakarta dan sekitarnya.</p></div>
-      <div class="trust-item"><div class="trust-icon">🔒</div><h3>Data penjual aman</h3><p>Kontak digunakan untuk proses verifikasi.</p></div>
-    </div></section>
-
-    <section class="sell-strip"><div><h2>Mobil Anda belum terjual?</h2><p>Pasang iklan dan dapatkan bantuan dari tim Lapak Mobil Bekas.</p></div><a class="button light" href="#jual">Daftarkan Mobil →</a></section>
-
-    <section class="seller-layout" id="jual">
-      <aside class="seller-info"><h2>Jual mobil dalam 4 langkah</h2><p>Data yang Anda berikan akan diteruskan langsung ke WhatsApp admin.</p>
-        <div class="step"><div class="step-num">1</div><div><b>Isi formulir</b><p>Masukkan data mobil dengan lengkap.</p></div></div>
-        <div class="step"><div class="step-num">2</div><div><b>Kirim ke admin</b><p>Pesan WhatsApp dibuat otomatis untuk Anda.</p></div></div>
-        <div class="step"><div class="step-num">3</div><div><b>Verifikasi</b><p>Admin menghubungi untuk cek data dan foto.</p></div></div>
-        <div class="step"><div class="step-num">4</div><div><b>Iklan ditayangkan</b><p>Unit dipublikasikan setelah disetujui admin.</p></div></div>
-      </aside>
-      <section class="form-panel"><h2>Formulir jual mobil</h2><p>Kolom bertanda * wajib diisi.</p>
-        <form id="sellerForm">
-          <div class="form-grid">
-            <div><label class="field-label" for="nama">Nama penjual <span>*</span></label><input id="nama" name="nama" required autocomplete="name" placeholder="Nama Anda"></div>
-            <div><label class="field-label" for="wa">Nomor WhatsApp <span>*</span></label><input id="wa" name="wa" required type="tel" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx"></div>
-            <div><label class="field-label" for="lokasi">Lokasi mobil <span>*</span></label><input id="lokasi" name="lokasi" required placeholder="Contoh: Bekasi"></div>
-            <div><label class="field-label" for="merek">Merek <span>*</span></label><input id="merek" name="merek" required placeholder="Toyota, Honda, dll."></div>
-            <div><label class="field-label" for="model">Tipe / model <span>*</span></label><input id="model" name="model" required placeholder="Avanza, Brio, dll."></div>
-            <div><label class="field-label" for="tahun">Tahun <span>*</span></label><input id="tahun" name="tahun" required type="number" min="1980" placeholder="2021"></div>
-            <div class="form-full"><label class="field-label" for="harga">Harga yang diminta <span>*</span></label><input id="harga" name="harga" required placeholder="Contoh: 150 juta"></div>
-            <div class="form-full"><label class="field-label" for="foto">Foto mobil</label><input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="photo-status" id="fotoStatus">Maksimal 8 foto, 10 MB per foto. Lampirkan foto manual melalui WhatsApp.</p><div class="photo-preview" id="fotoPreview" hidden></div></div>
-            <div class="form-full"><label class="field-label" for="detail">Keterangan mobil</label><textarea id="detail" name="detail" placeholder="Warna, transmisi, kilometer, kondisi, dan pajak"></textarea></div>
-          </div>
-          <div class="form-note">Setelah dikirim, WhatsApp admin akan terbuka. Periksa pesan sebelum mengirimnya.</div>
-          <button class="button" type="submit">Kirim Pendaftaran via WhatsApp</button>
-        </form>
-      </section>
+  <main class="wrap" id="dicari">
+    <section aria-labelledby="modelsTitle">
+      <div class="section-head"><div><h2 id="modelsTitle">Model yang menjadi prioritas</h2><p>Kami terbuka untuk menerima informasi unit dari model-model berikut.</p></div><span class="count" id="resultCount">11 model</span></div>
+      <div class="model-grid" id="modelGrid">
+        <article class="model-card" data-model="Toyota Avanza" data-type="MPV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚘</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Toyota · MPV</span><h3>Avanza</h3><a class="button offer-link" href="#" data-name="Toyota Avanza">Tawarkan Avanza</a></div></article>
+        <article class="model-card" data-model="Toyota Veloz" data-type="MPV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚗</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Toyota · MPV</span><h3>Veloz</h3><a class="button offer-link" href="#" data-name="Toyota Veloz">Tawarkan Veloz</a></div></article>
+        <article class="model-card" data-model="Toyota Innova" data-type="MPV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚙</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Toyota · MPV</span><h3>Innova</h3><a class="button offer-link" href="#" data-name="Toyota Innova">Tawarkan Innova</a></div></article>
+        <article class="model-card" data-model="Toyota Innova Reborn" data-type="MPV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚘</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Toyota · MPV</span><h3>Innova Reborn</h3><a class="button offer-link" href="#" data-name="Toyota Innova Reborn">Tawarkan Innova Reborn</a></div></article>
+        <article class="model-card" data-model="Toyota Fortuner" data-type="SUV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚙</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Toyota · SUV</span><h3>Fortuner</h3><a class="button offer-link" href="#" data-name="Toyota Fortuner">Tawarkan Fortuner</a></div></article>
+        <article class="model-card" data-model="Mitsubishi Xpander" data-type="MPV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚗</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Mitsubishi · MPV</span><h3>Xpander</h3><a class="button offer-link" href="#" data-name="Mitsubishi Xpander">Tawarkan Xpander</a></div></article>
+        <article class="model-card" data-model="Honda HR-V" data-type="SUV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚙</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Honda · SUV</span><h3>HR-V</h3><a class="button offer-link" href="#" data-name="Honda HR-V">Tawarkan HR-V</a></div></article>
+        <article class="model-card" data-model="Honda CR-V" data-type="SUV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚘</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Honda · SUV</span><h3>CR-V</h3><a class="button offer-link" href="#" data-name="Honda CR-V">Tawarkan CR-V</a></div></article>
+        <article class="model-card" data-model="Suzuki Ertiga" data-type="MPV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚗</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Suzuki · MPV</span><h3>Ertiga</h3><a class="button offer-link" href="#" data-name="Suzuki Ertiga">Tawarkan Ertiga</a></div></article>
+        <article class="model-card" data-model="Honda Mobilio" data-type="MPV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚘</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Honda · MPV</span><h3>Mobilio</h3><a class="button offer-link" href="#" data-name="Honda Mobilio">Tawarkan Mobilio</a></div></article>
+        <article class="model-card" data-model="Daihatsu Xenia" data-type="MPV"><div class="model-photo"><img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"><span class="photo-fallback" aria-hidden="true">🚗</span><span class="priority">Prioritas</span><span class="photo-label">Foto ilustrasi</span></div><div class="model-info"><span class="model-type">Daihatsu · MPV</span><h3>Xenia</h3><a class="button offer-link" href="#" data-name="Daihatsu Xenia">Tawarkan Xenia</a></div></article>
+        <div class="empty-state" id="emptyState"><b>Model tidak ditemukan.</b><br>Ubah kata pencarian atau filter jenis mobil.</div>
+      </div>
     </section>
+
+    <section class="how" aria-labelledby="howTitle"><div class="section-head"><div><h2 id="howTitle">Cara menawarkan unit</h2><p>Informasi awal cukup disampaikan melalui WhatsApp.</p></div></div>
+      <div class="how-grid"><article class="how-item"><div class="how-number">1</div><h3>Pilih model</h3><p>Cari model mobil yang sesuai dengan unit Anda.</p></article><article class="how-item"><div class="how-number">2</div><h3>Kirim detail unit</h3><p>Hubungi tim kami dan sertakan tahun, kondisi, lokasi, serta foto kendaraan.</p></article><article class="how-item"><div class="how-number">3</div><h3>Tunggu tindak lanjut</h3><p>Tim akan menghubungi Anda untuk membahas pemeriksaan dan penawaran.</p></article></div>
+    </section>
+
+    <section class="contact"><div><h2>Ada unit yang sesuai?</h2><p>Kirim model dan informasi kendaraan Anda. Tim kami akan menindaklanjuti melalui WhatsApp.</p></div><a class="button light" href="https://wa.me/6281318698663?text=Halo%20Lapak%20Mobil%20Bekas%2C%20saya%20ingin%20menawarkan%20mobil." target="_blank" rel="noopener">Tawarkan Mobil via WhatsApp</a></section>
   </main>
-
-  <footer><div class="wrap footer-grid"><div><b>Lapak Mobil Bekas</b><p>© <span id="year"></span> · Marketplace mobil bekas Jabodetabek</p></div><div class="footer-links"><a href="#mobil">Cari Mobil</a><a href="#jual">Jual Mobil</a><a href="https://wa.me/6281318698663" target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
-
-  <div class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
-    <button class="share-backdrop" id="shareBackdrop" type="button" aria-label="Tutup"></button>
-    <section class="share-card"><div class="share-head"><div><h2 id="shareTitle">Bagikan Lapak Mobil Bekas</h2><p>Pilih platform untuk membagikan halaman.</p></div><button class="share-close" id="closeShare" type="button" aria-label="Tutup">×</button></div>
-      <div class="share-options"><button class="share-option" type="button" data-share="whatsapp">WA<span>WhatsApp</span></button><button class="share-option" type="button" data-share="facebook">f<span>Facebook</span></button><button class="share-option" type="button" data-share="telegram">➤<span>Telegram</span></button><button class="share-option" type="button" data-share="x">𝕏<span>X</span></button><button class="share-option" type="button" data-share="copy">⧉<span>Salin</span></button></div>
-    </section>
-  </div>
-  <div class="share-status" id="shareStatus" role="status" aria-live="polite" hidden></div>
-
+  <footer><div class="wrap footer"><p><b>Lapak Mobil Bekas</b> · © <span id="year"></span></p><a href="https://wa.me/6281318698663" target="_blank" rel="noopener">Hubungi tim kami</a></div></footer>
   <script>
-    const yearInput=document.getElementById('tahun');
-    yearInput.max=new Date().getFullYear();
+    const modelSearch=document.getElementById('modelSearch');
+    const typeFilter=document.getElementById('typeFilter');
+    const cards=Array.from(document.querySelectorAll('.model-card'));
+    const emptyState=document.getElementById('emptyState');
+    const resultCount=document.getElementById('resultCount');
     document.getElementById('year').textContent=new Date().getFullYear();
-
-    let activeCategory='Semua';
-    function filterListings(){
-      const query=document.getElementById('searchText').value.toLowerCase().trim();
-      const location=document.getElementById('searchLocation').value;
-      const budget=document.getElementById('searchBudget').value;
+    function filterModels(){
+      const query=modelSearch.value.trim().toLowerCase();
+      const type=typeFilter.value;
       let visible=0;
-      document.querySelectorAll('.listing').forEach(card=>{
-        const name=card.dataset.name.toLowerCase();
-        const cardLocation=card.dataset.location;
-        const price=Number(card.dataset.price);
-        const matchesQuery=!query||name.includes(query);
-        const matchesLocation=!location||cardLocation===location||(location==='Jakarta'&&cardLocation==='Jakarta');
-        const matchesCategory=activeCategory==='Semua'||card.dataset.category===activeCategory;
-        let matchesBudget=true;
-        if(budget==='150') matchesBudget=price<150;
-        if(budget==='300') matchesBudget=price>=150&&price<=300;
-        if(budget==='301') matchesBudget=price>300;
-        const show=matchesQuery&&matchesLocation&&matchesCategory&&matchesBudget;
+      cards.forEach(card=>{
+        const matchesName=card.dataset.model.toLowerCase().includes(query);
+        const matchesType=!type||card.dataset.type===type;
+        const show=matchesName&&matchesType;
         card.hidden=!show;
-        if(show) visible++;
+        if(show)visible++;
       });
-      document.getElementById('emptyState').classList.toggle('show',visible===0);
+      emptyState.classList.toggle('show',visible===0);
+      resultCount.textContent=visible+' model';
     }
-    document.getElementById('searchButton').addEventListener('click',()=>{
-      filterListings();
-      document.getElementById('mobil').scrollIntoView({behavior:'smooth'});
+    modelSearch.addEventListener('input',filterModels);
+    typeFilter.addEventListener('change',filterModels);
+    document.getElementById('searchButton').addEventListener('click',filterModels);
+    modelSearch.addEventListener('keydown',event=>{if(event.key==='Enter')filterModels();});
+    document.querySelectorAll('.model-photo img').forEach(image=>{
+      image.addEventListener('error',()=>{image.hidden=true;});
     });
-    document.getElementById('searchText').addEventListener('keydown',event=>{if(event.key==='Enter') document.getElementById('searchButton').click();});
-    document.querySelectorAll('.category').forEach(button=>button.addEventListener('click',()=>{
-      document.querySelectorAll('.category').forEach(item=>item.classList.remove('active'));
-      button.classList.add('active');
-      activeCategory=button.dataset.category;
-      filterListings();
-    }));
-    document.querySelectorAll('.listing-heart').forEach(button=>button.addEventListener('click',()=>{
-      const saved=button.textContent==='♥';
-      button.textContent=saved?'♡':'♥';
-      button.setAttribute('aria-label',saved?'Simpan mobil':'Batal simpan mobil');
-    }));
-
-    const sellerForm=document.getElementById('sellerForm');
-    const phoneInput=document.getElementById('wa');
-    const photoInput=document.getElementById('foto');
-    const photoStatus=document.getElementById('fotoStatus');
-    const photoPreview=document.getElementById('fotoPreview');
-    let photoUrls=[];
-    function normalizePhone(value){
-      const digits=value.replace(/\D/g,'');
-      const international=digits.startsWith('0')?'62'+digits.slice(1):digits;
-      return /^628\d{7,11}$/.test(international)?international:'';
-    }
-    phoneInput.addEventListener('input',()=>{
-      phoneInput.setCustomValidity(phoneInput.value.trim()&&!normalizePhone(phoneInput.value)?'Masukkan nomor WhatsApp Indonesia yang valid.':'');
+    document.querySelectorAll('.offer-link').forEach(link=>{
+      const model=link.dataset.name;
+      const message=`Halo Lapak Mobil Bekas, saya ingin menawarkan ${model}. Mohon info detail yang dibutuhkan.`;
+      link.href='https://wa.me/6281318698663?text='+encodeURIComponent(message);
+      link.target='_blank';
+      link.rel='noopener';
     });
-    photoInput.addEventListener('change',()=>{
-      photoUrls.forEach(url=>URL.revokeObjectURL(url));photoUrls=[];photoPreview.replaceChildren();photoPreview.hidden=true;photoStatus.classList.remove('error');
-      const files=Array.from(photoInput.files);
-      let error='';
-      if(files.length>8) error='Pilih maksimal 8 foto.';
-      else if(files.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type))) error='Gunakan foto JPG, PNG, atau WebP.';
-      else if(files.some(file=>file.size>10*1024*1024)) error='Ukuran setiap foto maksimal 10 MB.';
-      photoInput.setCustomValidity(error);
-      if(error){photoStatus.textContent=error;photoStatus.classList.add('error');return;}
-      if(!files.length){photoStatus.textContent='Lampirkan foto manual melalui WhatsApp setelah pesan dibuat.';return;}
-      photoStatus.textContent=files.length+' foto siap dipratinjau. Lampirkan manual melalui WhatsApp.';
-      files.forEach(file=>{const url=URL.createObjectURL(file);photoUrls.push(url);const figure=document.createElement('figure');const image=document.createElement('img');image.src=url;image.alt='Pratinjau '+file.name;const caption=document.createElement('figcaption');caption.textContent=file.name;figure.append(image,caption);photoPreview.appendChild(figure);});
-      photoPreview.hidden=false;
-    });
-    sellerForm.addEventListener('submit',event=>{
-      event.preventDefault();
-      const val=id=>document.getElementById(id).value.trim();
-      const phone=normalizePhone(val('wa'));
-      if(!phone){phoneInput.setCustomValidity('Masukkan nomor WhatsApp Indonesia yang valid.');phoneInput.reportValidity();return;}
-      const message=['Halo Admin Lapak Mobil Bekas, saya ingin mendaftarkan mobil untuk dijual.','',`Nama: ${val('nama')}`,`WhatsApp penjual: +${phone}`,`Lokasi: ${val('lokasi')}`,`Merek: ${val('merek')}`,`Tipe/model: ${val('model')}`,`Tahun: ${val('tahun')}`,`Harga: ${val('harga')}`,`Keterangan: ${val('detail')||'-'}`,'',photoInput.files.length?`Saya memilih ${photoInput.files.length} foto. Saya akan melampirkannya secara manual di WhatsApp.`:'Saya akan mengirimkan foto mobil melalui WhatsApp.'].join('\n');
-      window.open('https://wa.me/6281318698663?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
-    });
-
-    const shareModal=document.getElementById('shareModal');
-    const shareStatus=document.getElementById('shareStatus');
-    let previousFocus=null,statusTimer;
-    function closeShare(){shareModal.hidden=true;document.body.style.overflow='';if(previousFocus)previousFocus.focus();}
-    function showStatus(message){shareStatus.textContent=message;shareStatus.hidden=false;clearTimeout(statusTimer);statusTimer=setTimeout(()=>shareStatus.hidden=true,3000);}
-    document.getElementById('openShare').addEventListener('click',function(){previousFocus=this;shareModal.hidden=false;document.body.style.overflow='hidden';document.getElementById('closeShare').focus();});
-    document.getElementById('closeShare').addEventListener('click',closeShare);
-    document.getElementById('shareBackdrop').addEventListener('click',closeShare);
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!shareModal.hidden)closeShare();});
-    document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',async()=>{
-      const url=window.location.href.split('#')[0];
-      const title='Lapak Mobil Bekas';
-      const platform=button.dataset.share;
-      if(platform==='copy'){
-        try{await navigator.clipboard.writeText(url);showStatus('Tautan berhasil disalin.');}catch(error){showStatus('Salin tautan dari bilah alamat browser.');}
-      }else{
-        const links={whatsapp:'https://wa.me/?text='+encodeURIComponent(title+' '+url),facebook:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),telegram:'https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title),x:'https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(url)};
-        window.open(links[platform],'_blank','noopener,noreferrer');
-      }
-      closeShare();
-    }));
   </script>
 </body>
 </html>
