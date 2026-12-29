@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243a">
 <title>Lapak Mobil Bekas | Pasang Iklan Mobil</title>
+<link rel="canonical" href="https://jackrahmat.github.io/Lapak-Mobil-Bekas/">
 <style>
 :root{--navy:#10243a;--navy2:#183650;--green:#16a36a;--ink:#172536;--muted:#667586;--bg:#f3f6f8;--line:#dce4ea}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -14,6 +15,7 @@ header{background:var(--navy);color:#fff;padding:18px 20px}
 .hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 14px;max-width:650px}.hero p{color:#d9e4ec;max-width:620px;margin:0 0 24px}
 .pill{display:inline-block;background:#244b60;color:#d9f8e9;border:1px solid #3a6a78;padding:6px 12px;border-radius:30px;font-size:13px;margin-bottom:16px}
 .button{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:13px 20px;font-weight:700;cursor:pointer;font-size:15px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.button.secondary{background:transparent;border:1px solid #8ca5b7;color:#fff}
 main{padding:28px 16px 50px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 5px 20px #10243a0a}
 h2{margin:0 0 6px;font-size:23px}.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
@@ -25,7 +27,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid #b5ead2;border-color:v
 .side h3{margin:0 0 12px}.step{display:flex;gap:12px;margin:16px 0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:#e4f6ed;color:#087d4c;display:grid;place-items:center;font-weight:800}
 .side p{margin:2px 0;color:var(--muted);font-size:14px}.privacy{font-size:13px;color:var(--muted);margin-top:15px}
 footer{text-align:center;color:#778594;font-size:13px;padding:22px}
+.share-modal[hidden]{display:none}.share-modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px}
+.share-backdrop{position:absolute;inset:0;border:0;background:#071321b8;cursor:pointer}
+.share-card{position:relative;width:min(520px,100%);padding:24px;border-radius:16px;background:#fff;box-shadow:0 20px 60px #07132155}
+.share-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.share-head h2{margin:0}.share-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.share-close{width:36px;height:36px;border:0;border-radius:50%;background:#eef2f5;color:var(--ink);font-size:24px;cursor:pointer}
+.share-options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.share-option{min-height:82px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.share-option:hover,.share-option:focus-visible{border-color:var(--green);background:#f2faf6;outline:none}
+.share-icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e4f6ed;color:#087d4c;font-size:16px;font-weight:800}
+.share-note{margin:16px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.share-status{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);padding:11px 16px;border-radius:9px;background:var(--navy);color:#fff;font-size:14px;box-shadow:0 5px 20px #10243a33}
+.share-status[hidden]{display:none}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:38px 20px}.panel{padding:19px}.row{grid-template-columns:1fr}}
+@media(max-width:420px){.share-card{padding:19px}.share-options{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -34,7 +49,10 @@ footer{text-align:center;color:#778594;font-size:13px;padding:22px}
 <span class="pill">Pendaftaran penjual dibuka · Jabodetabek</span>
 <h1>Mau jual mobil? Mulai dari sini.</h1>
 <p>Daftarkan mobil Anda melalui formulir sederhana. Tim Lapak Mobil Bekas akan menghubungi Anda untuk memeriksa informasi sebelum iklan ditayangkan.</p>
+<div class="hero-actions">
 <a class="button" href="#form">Daftarkan Mobil</a>
+<button class="button secondary" id="openShare" type="button" aria-haspopup="dialog" aria-controls="shareModal">Bagikan</button>
+</div>
 </div></section>
 <main class="wrap"><div class="grid">
 <section class="panel" id="form">
@@ -68,6 +86,29 @@ footer{text-align:center;color:#778594;font-size:13px;padding:22px}
 </aside>
 </div></main>
 <footer>© 2026 Lapak Mobil Bekas · Pendaftaran penjual</footer>
+<div class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+<button class="share-backdrop" id="shareBackdrop" type="button" aria-label="Tutup menu bagikan"></button>
+<section class="share-card">
+<div class="share-head">
+<div><h2 id="shareTitle">Bagikan Lapak Mobil Bekas</h2><p>Bagikan tautan halaman ini ke platform pilihan Anda.</p></div>
+<button class="share-close" id="closeShare" type="button" aria-label="Tutup">×</button>
+</div>
+<div class="share-options">
+<button class="share-option" type="button" data-share="native"><span class="share-icon">↗</span>Aplikasi lain</button>
+<button class="share-option" type="button" data-share="whatsapp"><span class="share-icon">WA</span>WhatsApp</button>
+<button class="share-option" type="button" data-share="facebook"><span class="share-icon">f</span>Facebook</button>
+<button class="share-option" type="button" data-share="x"><span class="share-icon">𝕏</span>X / Twitter</button>
+<button class="share-option" type="button" data-share="telegram"><span class="share-icon">➤</span>Telegram</button>
+<button class="share-option" type="button" data-share="linkedin"><span class="share-icon">in</span>LinkedIn</button>
+<button class="share-option" type="button" data-share="pinterest"><span class="share-icon">P</span>Pinterest</button>
+<button class="share-option" type="button" data-share="reddit"><span class="share-icon">r/</span>Reddit</button>
+<button class="share-option" type="button" data-share="email"><span class="share-icon">@</span>Email</button>
+<button class="share-option" type="button" data-share="copy"><span class="share-icon">⧉</span>Salin tautan</button>
+</div>
+<p class="share-note">Opsi “Aplikasi lain” membuka menu berbagi perangkat Anda (jika didukung), termasuk aplikasi seperti Instagram dan TikTok.</p>
+</section>
+</div>
+<div class="share-status" id="shareStatus" role="status" aria-live="polite" hidden></div>
 <script>
 document.getElementById('sellerForm').addEventListener('submit',function(e){
  e.preventDefault();
@@ -87,6 +128,103 @@ document.getElementById('sellerForm').addEventListener('submit',function(e){
   'Saya akan mengirimkan foto mobil melalui WhatsApp.'
  ].join('\n');
  window.open('https://wa.me/6281318698663?text='+encodeURIComponent(pesan),'_blank');
+});
+
+const shareModal=document.getElementById('shareModal');
+const shareStatus=document.getElementById('shareStatus');
+const sharePageTitle='Lapak Mobil Bekas | Pasang Iklan Mobil';
+let previousFocus=null;
+let statusTimer;
+function pageShareUrl(){
+ const canonical=document.querySelector('link[rel="canonical"]');
+ const url=new URL(canonical?canonical.href:window.location.href);
+ url.hash='';
+ return url.href;
+}
+function showShareStatus(message){
+ shareStatus.textContent=message;
+ shareStatus.hidden=false;
+ clearTimeout(statusTimer);
+ statusTimer=setTimeout(()=>{shareStatus.hidden=true;},3000);
+}
+function closeShareMenu(){
+ shareModal.hidden=true;
+ document.body.style.overflow='';
+ if(previousFocus) previousFocus.focus();
+}
+document.getElementById('openShare').addEventListener('click',function(){
+ previousFocus=this;
+ shareModal.hidden=false;
+ document.body.style.overflow='hidden';
+ document.getElementById('closeShare').focus();
+});
+document.getElementById('closeShare').addEventListener('click',closeShareMenu);
+document.getElementById('shareBackdrop').addEventListener('click',closeShareMenu);
+document.addEventListener('keydown',function(event){
+ if(event.key==='Escape'&&!shareModal.hidden) closeShareMenu();
+});
+async function copyShareUrl(url){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(url);
+  }else{
+   const input=document.createElement('textarea');
+   input.value=url;
+   input.setAttribute('readonly','');
+   input.style.position='fixed';
+   input.style.opacity='0';
+   document.body.appendChild(input);
+   input.select();
+   const copied=document.execCommand('copy');
+   input.remove();
+   if(!copied) throw new Error('Clipboard copy was not successful');
+  }
+  showShareStatus('Tautan berhasil disalin.');
+ }catch(error){
+  showShareStatus('Tautan gagal disalin. Silakan salin dari bilah alamat.');
+ }
+}
+document.querySelectorAll('[data-share]').forEach(function(button){
+ button.addEventListener('click',async function(){
+  const url=pageShareUrl();
+  const encodedUrl=encodeURIComponent(url);
+  const title=encodeURIComponent(sharePageTitle);
+  const links={
+   whatsapp:'https://api.whatsapp.com/send?text='+encodeURIComponent(sharePageTitle+'\n'+url),
+   facebook:'https://www.facebook.com/sharer/sharer.php?u='+encodedUrl,
+   x:'https://twitter.com/intent/tweet?text='+title+'&url='+encodedUrl,
+   telegram:'https://t.me/share/url?url='+encodedUrl+'&text='+title,
+   linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+encodedUrl,
+   pinterest:'https://www.pinterest.com/pin/create/button/?url='+encodedUrl+'&description='+title,
+   reddit:'https://www.reddit.com/submit?url='+encodedUrl+'&title='+title,
+   email:'mailto:?subject='+title+'&body='+encodeURIComponent(sharePageTitle+' '+url)
+  };
+  const platform=this.dataset.share;
+  if(platform==='copy'){
+   await copyShareUrl(url);
+   return;
+  }
+  if(platform==='native'&&navigator.share){
+   try{
+    await navigator.share({title:sharePageTitle,text:'Kunjungi Lapak Mobil Bekas.',url});
+   }catch(error){
+    if(error.name!=='AbortError') showShareStatus('Menu berbagi tidak dapat dibuka.');
+   }
+   closeShareMenu();
+   return;
+  }
+  if(platform==='native'){
+   await copyShareUrl(url);
+   closeShareMenu();
+   return;
+  }
+  if(platform==='email'){
+   window.location.href=links.email;
+  }else if(links[platform]){
+   window.open(links[platform],'_blank','noopener,noreferrer');
+  }
+  closeShareMenu();
+ });
 });
 </script>
 </body>
