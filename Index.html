@@ -1,66 +1,261 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b3158">
-<title>Lapak Mobil Bekas | Temukan Mobil Impian Anda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lapak Mobil Bekas - Jual Beli Mobil</title>
 <style>
-:root{--navy:#0b3158;--blue:#145a91;--green:#159447;--pale:#eef5fb;--ink:#172b40;--muted:#637487;--line:#dce6ef}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-a{color:inherit}.top{background:#fff;border-bottom:1px solid var(--line)}.head{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}.brand svg{width:76px;height:52px;flex:none}.brand strong{display:block;font-size:22px;line-height:1.05;font-style:italic;font-weight:900}.brand small{display:block;font-size:11px;font-style:italic;margin-top:5px}.nav{display:flex;gap:22px;align-items:center}.nav a{text-decoration:none;font-weight:700;font-size:14px;color:#243c55}.nav a:hover{color:var(--green)}.nav .navbtn{background:var(--navy);color:#fff;padding:10px 15px;border-radius:22px}
-.hero{background:linear-gradient(110deg,#d9edff 0%,#f6fbff 54%,#d9f1e2 100%);overflow:hidden}.hero-inner{max-width:1180px;margin:auto;min-height:330px;padding:42px 22px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;color:var(--navy);margin:12px 0}.hero h1 span{color:var(--green)}.hero p{color:#40566c;max-width:520px;font-size:17px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:9px;padding:13px 18px;font-weight:800;font-size:14px;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer}.btn-green{background:var(--green);color:#fff}.btn-blue{background:var(--navy);color:#fff}.hero-car{min-height:230px;display:flex;align-items:center;justify-content:center;font-size:clamp(100px,19vw,190px);filter:drop-shadow(0 18px 12px #173b5830);position:relative}.hero-car:after{content:"";position:absolute;bottom:26px;left:10%;right:10%;height:20px;border-radius:50%;background:#46647a25;filter:blur(9px);z-index:0}
-.search-wrap{max-width:1180px;margin:-25px auto 0;padding:0 22px;position:relative;z-index:2}.search{background:#fff;border:1px solid var(--line);box-shadow:0 8px 25px #102b4617;border-radius:14px;padding:15px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:10px;align-items:end}.field label{display:block;font-size:12px;font-weight:800;color:#4b6074;margin:0 0 5px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd8e3;border-radius:8px;padding:12px;background:#fff;color:var(--ink);font:inherit;font-size:14px}.section{max-width:1180px;margin:36px auto;padding:0 22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:18px}.section h2{margin:0;color:var(--navy);font-size:27px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}.empty{background:#fff;border:1px dashed #b9cbd9;border-radius:14px;padding:35px 18px;text-align:center;color:var(--muted)}.empty .caricon{font-size:46px}.empty strong{display:block;color:var(--navy);font-size:19px;margin:8px 0}.trust{background:#eaf3fb;border:1px solid #cbdff0;border-radius:14px;padding:22px;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:15px;align-items:center}.trust h3{font-size:20px;color:var(--navy);margin:0}.trustitem{text-align:center;border-left:1px solid #b8d0e4;padding:5px 10px;font-size:13px;font-weight:700;color:#304c66}.trustitem b{display:block;font-size:26px;color:var(--green);margin-bottom:4px}.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.how article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;text-align:center}.how .num{margin:auto auto 9px;background:var(--blue);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800}.how strong{display:block;color:var(--navy)}.contact{background:linear-gradient(110deg,#0d7440,#159b50);color:#fff;border-radius:15px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px}.contact h2{color:#fff;margin:0 0 5px}.contact p{margin:0;color:#e3f7eb}.contact .btn{background:#ffdf45;color:#18334a;white-space:nowrap}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .wide{grid-column:1/-1}.note{background:#eef7f1;border:1px solid #cde8d6;color:#275d3b;padding:12px;border-radius:9px;font-size:13px;margin:12px 0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.panel>p{color:var(--muted);margin-top:4px}footer{margin-top:40px;background:#08294b;color:#dce8f3;padding:30px 22px}.foot{max-width:1180px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.foot strong{color:#fff;font-size:20px}.foot a{display:block;color:#dce8f3;text-decoration:none;font-size:14px;margin:5px 0}.copyright{max-width:1180px;margin:22px auto 0;border-top:1px solid #ffffff2b;padding-top:14px;font-size:12px;color:#b9c9d8}
-@media(max-width:760px){.head{padding:12px 15px;align-items:flex-start;flex-direction:column;gap:12px}.nav{width:100%;overflow-x:auto;gap:16px;padding-bottom:2px}.nav a{white-space:nowrap;font-size:13px}.brand svg{width:60px}.brand strong{font-size:19px}.hero-inner{grid-template-columns:1fr;padding:34px 20px 25px;min-height:0}.hero-car{min-height:115px;font-size:100px;grid-row:1}.hero-copy{grid-row:2}.search{grid-template-columns:1fr 1fr}.search .field:first-child{grid-column:1/-1}.search button{grid-column:1/-1}.section{margin:28px auto;padding:0 15px}.section h2{font-size:23px}.trust{grid-template-columns:1fr 1fr}.trust h3{grid-column:1/-1}.trustitem:nth-child(2){border-left:0}.how{grid-template-columns:1fr 1fr}.contact{align-items:flex-start;flex-direction:column}.contact .btn{width:100%}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.panel{padding:17px}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
-@media(max-width:390px){.search{grid-template-columns:1fr}.search .field:first-child,.search button{grid-column:auto}.how{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#243247}
+header{background:#102d49;color:white;padding:18px 5%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#29c779}
+header p{margin:6px 0;color:#d7e4ef;font-size:13px}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#102d49,#176b72);color:white;padding:42px 5%}
+.hero h1{font-size:30px;margin:0 0 10px}
+.hero p{line-height:1.6}
+.container{max-width:1100px;margin:auto;padding:24px 16px}
+.search{background:white;padding:18px;border-radius:12px;margin-top:-15px;box-shadow:0 5px 20px #0001}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce2e9;border-radius:7px;font-size:14px;background:white}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+button,.btn{border:0;background:#16a66a;color:white;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-dark{background:#102d49}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 16px}
+.section-title h2{margin:0;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.car{background:white;border-radius:11px;overflow:hidden;box-shadow:0 3px 12px #0000000c}
+.car img{width:100%;height:175px;object-fit:cover}
+.car-info{padding:14px}
+.car h3{margin:0 0 9px;font-size:17px}
+.price{font-size:19px;color:#13945e;font-weight:bold}
+.meta{font-size:13px;color:#718096;line-height:1.8;margin:9px 0}
+.tag{font-size:11px;background:#e8f8ef;color:#13844e;padding:5px 8px;border-radius:5px}
+.car .btn{width:100%;text-align:center;margin-top:8px}
+.empty{grid-column:1/-1;text-align:center;padding:30px;background:white;border-radius:10px}
+.sell{background:#102d49;color:white;padding:25px;border-radius:12px;margin-top:35px}
+.sell h2{margin-top:0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;display:block;margin-bottom:6px}
+.field{margin-bottom:12px}
+footer{text-align:center;background:#0c2035;color:white;padding:25px;font-size:13px;margin-top:35px}
+@media(max-width:700px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.filters{grid-template-columns:1fr 1fr}
+.hero h1{font-size:25px}
+}
+@media(max-width:420px){
+.grid{grid-template-columns:1fr}
+.filters,.formgrid{grid-template-columns:1fr}
+.car img{height:200px}
+}
 </style>
 </head>
 <body>
-<div class="top"><div class="head">
-<a class="brand" href="#home" aria-label="Lapak Mobil Bekas">
-<svg viewBox="0 0 120 76" role="img" aria-label="Logo mobil"><path d="M9 49h7l8-19c2-5 6-8 12-9l38-7c8-1 14 1 19 7l15 17 6 4v15H9z" fill="#145a91"/><path d="M30 31c2-4 5-6 10-7l32-6c7-1 12 1 16 6l11 13H22z" fill="#d9edff"/><path d="M8 56h104" stroke="#159447" stroke-width="7" stroke-linecap="round"/><circle cx="31" cy="56" r="10" fill="#0b3158"/><circle cx="31" cy="56" r="5" fill="#dce8f3"/><circle cx="91" cy="56" r="10" fill="#0b3158"/><circle cx="91" cy="56" r="5" fill="#dce8f3"/><path d="M12 45h95" stroke="#fff" stroke-width="2"/></svg>
-<span><strong>LAPAK MOBIL BEKAS</strong><small>Tempat Jual Beli Mobil Bekas Terpercaya</small></span></a>
-<nav class="nav"><a href="#home">Beranda</a><a href="#cari">Cari Mobil</a><a href="#jual">Jual Mobil</a><a href="#tentang">Tentang Kami</a><a class="navbtn" href="#kontak">Hubungi Admin</a></nav>
+
+<header>
+<div class="top">
+<div>
+<div class="logo">LAPAK <span>MOBIL BEKAS</span></div>
+<p>Tempat terpercaya jual beli mobil bekas</p>
+</div>
+<a class="btn" href="#jual">+ Jual Mobil</a>
+</div>
+<nav>
+<a href="#">Beranda</a>
+<a href="#mobil">Cari Mobil</a>
+<a href="#jual">Pasang Iklan</a>
+<a href="#kontak">Hubungi Kami</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Temukan Mobil Impian Anda!</h1>
+<p>Berbagai pilihan mobil bekas dari penjual di seluruh JABODETABEK. Mudah, praktis dan terpercaya.</p>
+<a href="#mobil" class="btn">Lihat Mobil</a>
+</section>
+
+<main class="container">
+
+<section class="search">
+<h3 style="margin-top:0">Cari Mobil Bekas</h3>
+<div class="filters">
+<input id="keyword" placeholder="Cari merek atau tipe mobil...">
+<select id="brand">
+<option value="">Semua Merek</option>
+<option>Toyota</option><option>Honda</option>
+<option>Mitsubishi</option><option>Daihatsu</option>
+<option>Suzuki</option><option>BMW</option>
+</select>
+<select id="location">
+<option value="">Semua Lokasi</option>
+<option>Jakarta</option><option>Bogor</option>
+<option>Depok</option><option>Bekasi</option>
+<option>Tangerang</option>
+</select>
+<select id="price">
+<option value="">Semua Harga</option>
+<option value="100">Di bawah 100 juta</option>
+<option value="150">Di bawah 150 juta</option>
+<option value="200">Di bawah 200 juta</option>
+<option value="300">Di bawah 300 juta</option>
+</select>
+</div>
+<button onclick="filterCars()" style="margin-top:12px;width:100%">Cari Mobil</button>
+</section>
+
+<section id="mobil">
+<div class="section-title">
+<h2>Mobil Pilihan</h2>
+<span class="tag">Wilayah JABODETABEK</span>
+</div>
+<div class="grid" id="carList">
+
+<div class="car" data-brand="Toyota" data-location="Jakarta" data-price="165" data-name="Avanza">
+<img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=700&q=80" alt="Mobil Toyota">
+<div class="car-info">
+<span class="tag">Contoh tampilan iklan</span>
+<h3>Toyota Avanza</h3>
+<div class="price">Rp165 juta</div>
+<div class="meta">Tahun: 2020<br>Lokasi: Jakarta</div>
+<a class="btn" href="#jual">Hubungi Admin</a>
 </div></div>
-<section class="hero" id="home"><div class="hero-inner">
-<div class="hero-copy"><div class="eyebrow">Marketplace mobil bekas Indonesia</div><h1>Temukan Mobil Impian Anda <span>di Lapak Mobil Bekas</span></h1><p>Mudah, aman, dan dibantu admin. Cari mobil pilihan atau ajukan iklan kendaraan Anda. Dimulai dari JABODETABEK.</p><div class="hero-actions"><a class="btn btn-green" href="#cari">Cari Mobil</a><a class="btn btn-blue" href="#jual">Pasang Iklan Gratis</a></div></div>
-<div class="hero-car" aria-hidden="true">🚙</div>
-</div></section>
-<div class="search-wrap" id="cari"><form class="search" onsubmit="event.preventDefault();searchCars()">
-<div class="field"><label for="keyword">Cari merek atau tipe</label><input id="keyword" placeholder="Contoh: Toyota Avanza"></div>
-<div class="field"><label for="year">Tahun</label><select id="year"><option value="">Semua tahun</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option></select></div>
-<div class="field"><label for="locationFilter">Lokasi</label><select id="locationFilter"><option value="">Semua lokasi</option><option>Jakarta</option><option>Bogor</option><option>Depok</option><option>Tangerang</option><option>Bekasi</option><option>Jawa lainnya</option></select></div>
-<div class="field"><label for="maxPrice">Harga maksimal</label><select id="maxPrice"><option value="">Semua harga</option><option value="100000000">Di bawah Rp100 juta</option><option value="150000000">Di bawah Rp150 juta</option><option value="250000000">Di bawah Rp250 juta</option><option value="500000000">Di bawah Rp500 juta</option></select></div>
-<button class="btn btn-green" type="submit">⌕ Cari</button>
-</form></div>
-<section class="section"><div class="section-head"><div><h2>🚘 Mobil Pilihan</h2><p>Mobil yang telah diperiksa dan disetujui admin.</p></div></div><div id="cars" class="empty"><div class="caricon">🚗</div><strong>Etalase sedang disiapkan</strong>Belum ada iklan mobil yang ditayangkan. Mobil yang sudah diperiksa dan disetujui admin akan muncul di sini.</div></section>
-<section class="section" id="tentang"><div class="trust"><h3>Mengapa Memilih<br>Lapak Mobil Bekas?</h3><div class="trustitem"><b>✓</b>Iklan diperiksa admin sebelum tayang</div><div class="trustitem"><b>☎</b>Bantuan dan konsultasi melalui admin</div><div class="trustitem"><b>⌖</b>Fokus JABODETABEK dan sekitarnya</div></div></section>
-<section class="section"><h2>Bagaimana Cara Menggunakan Layanan Kami?</h2><p style="color:var(--muted)">Alur sederhana untuk pembeli dan penjual.</p><div class="how">
-<article><div class="num">1</div><strong>Cari Mobil</strong><span class="meta">Temukan mobil yang Anda inginkan.</span></article>
-<article><div class="num">2</div><strong>Hubungi Admin</strong><span class="meta">Chat melalui WhatsApp resmi kami.</span></article>
-<article><div class="num">3</div><strong>Admin Membantu</strong><span class="meta">Kami bantu menghubungkan dengan penjual.</span></article>
-<article><div class="num">4</div><strong>Lanjutkan Transaksi</strong><span class="meta">Periksa kendaraan sebelum bertransaksi.</span></article>
-</div></section>
-<section class="section" id="jual"><div class="panel"><h2>📣 Pasang Iklan Mobil Gratis</h2><p>Isi informasi kendaraan. Pengajuan akan dikirim ke admin untuk diperiksa sebelum iklan ditayangkan.</p><div class="note">Privasi penjual: nomor WhatsApp Anda hanya dikirim kepada admin dan tidak ditampilkan di website. Setelah formulir terkirim, silakan kirim foto mobil melalui chat WhatsApp.</div>
-<form id="sellerForm" class="formgrid">
-<div class="field"><label for="sellerName">Nama penjual</label><input id="sellerName" required placeholder="Nama Anda"></div>
-<div class="field"><label for="sellerPhone">Nomor WhatsApp penjual</label><input id="sellerPhone" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
-<div class="field"><label for="carName">Merek dan tipe mobil</label><input id="carName" required placeholder="Contoh: Honda Brio Satya"></div>
-<div class="field"><label for="carYear">Tahun kendaraan</label><input id="carYear" required inputmode="numeric" placeholder="Contoh: 2020"></div>
-<div class="field"><label for="carLocation">Lokasi mobil</label><select id="carLocation" required><option value="">Pilih lokasi</option><option>Jakarta</option><option>Bogor</option><option>Depok</option><option>Tangerang</option><option>Bekasi</option><option>Jawa lainnya</option></select></div>
-<div class="field"><label for="carPrice">Harga yang ditawarkan (Rp)</label><input id="carPrice" required inputmode="numeric" placeholder="Contoh: 150000000"></div>
-<div class="field wide"><label for="carDesc">Keterangan mobil</label><textarea id="carDesc" placeholder="Kilometer, transmisi, kondisi mesin/bodi, pajak, dan informasi lain"></textarea></div>
-<div class="wide"><button class="btn btn-green" type="submit">Kirim Pengajuan ke WhatsApp Admin</button></div>
-</form></div></section>
-<section class="section" id="kontak"><div class="contact"><div><h2>Butuh bantuan mencari mobil?</h2><p>Hubungi admin resmi Lapak Mobil Bekas. Kami siap membantu.</p></div><a class="btn" href="https://wa.me/6281318698663?text=Halo%20Admin%20Lapak%20Mobil%20Bekas%2C%20saya%20ingin%20mencari%20mobil." target="_blank" rel="noopener">WhatsApp 6281318698663</a></div></section>
-<footer><div class="foot"><div><strong>🚗 LAPAK MOBIL BEKAS</strong><p>Tempat Jual Beli Mobil Bekas Terpercaya.</p></div><div><strong>Informasi</strong><a href="#tentang">Tentang Kami</a><a href="#jual">Cara Jual Mobil</a><a href="#kontak">Kontak Admin</a></div><div><strong>Area Layanan</strong><p>JABODETABEK dan sekitarnya. Bertahap menuju seluruh Pulau Jawa.</p></div></div><div class="copyright">© 2026 Lapak Mobil Bekas. Periksa kondisi dan dokumen kendaraan secara langsung sebelum transaksi.</div></footer>
+
+<div class="car" data-brand="Honda" data-location="Bekasi" data-price="145" data-name="Brio">
+<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=80" alt="Mobil Honda">
+<div class="car-info">
+<span class="tag">Contoh tampilan iklan</span>
+<h3>Honda Brio</h3>
+<div class="price">Rp145 juta</div>
+<div class="meta">Tahun: 2021<br>Lokasi: Bekasi</div>
+<a class="btn" href="#jual">Hubungi Admin</a>
+</div></div>
+
+<div class="car" data-brand="Mitsubishi" data-location="Bogor" data-price="190" data-name="Xpander">
+<img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=700&q=80" alt="Mobil Mitsubishi">
+<div class="car-info">
+<span class="tag">Contoh tampilan iklan</span>
+<h3>Mitsubishi Xpander</h3>
+<div class="price">Rp190 juta</div>
+<div class="meta">Tahun: 2020<br>Lokasi: Bogor</div>
+<a class="btn" href="#jual">Hubungi Admin</a>
+</div></div>
+
+</div>
+</section>
+
+<section class="sell" id="jual">
+<h2>Ingin Menjual Mobil Anda?</h2>
+<p>Pasang iklan gratis! Isi data mobil Anda. Admin kami akan membantu proses penayangan iklan.</p>
+
+<form id="sellForm">
+<div class="formgrid">
+<div class="field">
+<label>Nama Penjual</label>
+<input id="seller" required placeholder="Nama Anda">
+</div>
+<div class="field">
+<label>Nomor WhatsApp Penjual</label>
+<input id="phone" required placeholder="08xxxxxxxxxx">
+</div>
+<div class="field">
+<label>Merek Mobil</label>
+<input id="carbrand" required placeholder="Contoh: Toyota">
+</div>
+<div class="field">
+<label>Tipe Mobil</label>
+<input id="type" required placeholder="Contoh: Avanza G">
+</div>
+<div class="field">
+<label>Tahun Mobil</label>
+<input id="year" type="number" required placeholder="2020">
+</div>
+<div class="field">
+<label>Harga yang Ditawarkan (Rp)</label>
+<input id="amount" required placeholder="165000000">
+</div>
+<div class="field">
+<label>Lokasi Mobil</label>
+<select id="city" required>
+<option value="">Pilih lokasi</option>
+<option>Jakarta</option><option>Bogor</option>
+<option>Depok</option><option>Bekasi</option>
+<option>Tangerang</option>
+</select>
+</div>
+<div class="field">
+<label>Warna Mobil</label>
+<input id="color" placeholder="Contoh: Hitam">
+</div>
+</div>
+<div class="field">
+<label>Keterangan Mobil</label>
+<textarea id="description" rows="3" placeholder="Kondisi mobil, kilometer, transmisi, dan lainnya"></textarea>
+</div>
+<button type="submit" style="width:100%">Kirim Iklan Melalui WhatsApp</button>
+</form>
+</section>
+
+<section id="kontak" style="text-align:center;margin-top:30px">
+<h2>Butuh Bantuan?</h2>
+<p>Hubungi admin Lapak Mobil Bekas.</p>
+<a class="btn btn-dark" href="https://wa.me/6281318698663">WhatsApp Admin</a>
+</section>
+</main>
+
+<footer>
+<strong>LAPAK MOBIL BEKAS</strong>
+<p>Marketplace jual beli mobil bekas Indonesia.</p>
+<p>Wilayah layanan awal: JABODETABEK</p>
+</footer>
+
 <script>
-const ADMIN_WA="6281318698663";
-document.getElementById("sellerForm").addEventListener("submit",function(e){
- e.preventDefault();const val=id=>document.getElementById(id).value.trim();
- const msg=["PENGAJUAN IKLAN MOBIL - LAPAK MOBIL BEKAS","Nama penjual: "+val("sellerName"),"WhatsApp penjual: "+val("sellerPhone"),"Mobil: "+val("carName"),"Tahun: "+val("carYear"),"Lokasi: "+val("carLocation"),"Harga: Rp "+val("carPrice"),"Keterangan: "+(val("carDesc")||"-"),"","Mohon periksa pengajuan ini. Saya akan mengirim foto mobil melalui WhatsApp."].join("\n");
- window.open("https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(msg),"_blank");
+function filterCars(){
+const keyword=document.getElementById('keyword').value.toLowerCase();
+const brand=document.getElementById('brand').value;
+const location=document.getElementById('location').value;
+const price=document.getElementById('price').value;
+let count=0;
+document.querySelectorAll('.car').forEach(car=>{
+const match=(!keyword || car.dataset.name.toLowerCase().includes(keyword) || car.dataset.brand.toLowerCase().includes(keyword))
+&&(!brand || car.dataset.brand===brand)
+&&(!location || car.dataset.location===location)
+&&(!price || Number(car.dataset.price)<=Number(price));
+car.style.display=match?'block':'none';
+if(match)count++;
 });
-function searchCars(){document.getElementById("cars").scrollIntoView({behavior:"smooth"});}
+let empty=document.getElementById('empty');
+if(!count){
+if(!empty){
+empty=document.createElement('div');
+empty.id='empty';
+empty.className='empty';
+empty.textContent='Mobil tidak ditemukan. Silakan ubah pencarian Anda.';
+document.getElementById('carList').appendChild(empty);
+}
+}else if(empty)empty.remove();
+}
+
+document.getElementById('sellForm').addEventListener('submit',function(e){
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const message=
+'PENDAFTARAN IKLAN MOBIL - LAPAK MOBIL BEKAS\n\n'+
+'Nama: '+v('seller')+'\n'+
+'WhatsApp penjual: '+v('phone')+'\n'+
+'Merek: '+v('carbrand')+'\n'+
+'Tipe: '+v('type')+'\n'+
+'Tahun: '+v('year')+'\n'+
+'Harga: Rp'+v('amount')+'\n'+
+'Lokasi: '+v('city')+'\n'+
+'Warna: '+v('color')+'\n'+
+'Keterangan: '+v('description')+'\n\n'+
+'Mohon bantuan admin untuk memeriksa dan menayangkan iklan saya.';
+window.open('https://wa.me/6281318698663?text='+encodeURIComponent(message),'_blank');
+});
 </script>
-</body></html>
+</body>
+</html>
