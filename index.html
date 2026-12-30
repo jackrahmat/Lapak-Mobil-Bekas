@@ -65,6 +65,10 @@
     .hero-photo { width:100%; max-height:430px; object-fit:cover; border-radius:18px; border:1px solid #ffffff38; box-shadow:0 20px 50px #06172366; }
 
     main { padding:54px 0 70px; }
+    .benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:50px; }
+    .benefit { padding:19px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .benefit h2 { margin:0 0 6px; font-size:17px; }
+    .benefit p { margin:0; color:var(--muted); font-size:13px; }
     .section-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:20px; }
     .section-head h2 { margin:0; font-size:29px; }
     .section-head p { margin:5px 0 0; color:var(--muted); }
@@ -126,6 +130,7 @@
       main { padding-top:42px; }
       .section-head { align-items:flex-start; flex-direction:column; }
       .section-head h2 { font-size:24px; }
+      .benefits { grid-template-columns:1fr; gap:10px; margin-bottom:38px; }
       .model-grid { grid-template-columns:1fr; }
       .model-card { min-height:300px; }
       .model-visual,.model-card::after { height:210px; }
@@ -187,6 +192,21 @@
   </section>
 
   <main class="wrap">
+    <section class="benefits" aria-label="Keunggulan menawarkan mobil">
+      <article class="benefit">
+        <h2>Respons cepat via WhatsApp</h2>
+        <p>Kirim data mobil, lalu tim kami akan menindaklanjuti melalui WhatsApp.</p>
+      </article>
+      <article class="benefit">
+        <h2>Inspeksi di lokasi</h2>
+        <p>Jadwalkan pemeriksaan mobil di lokasi unit di area Jabodetabek.</p>
+      </article>
+      <article class="benefit">
+        <h2>Tidak wajib langsung menjual</h2>
+        <p>Tinjau penawaran terlebih dahulu; keputusan untuk melanjutkan tetap di tangan Anda.</p>
+      </article>
+    </section>
+
     <section id="prioritas" aria-labelledby="prioritasTitle">
       <div class="section-head">
         <div>
