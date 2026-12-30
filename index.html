@@ -365,12 +365,26 @@
       });
     });
 
+    function createTicketId() {
+      const now = new Date();
+      const date = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0')
+      ].join('');
+      const randomPart = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '0');
+      return 'LMB-' + date + '-' + randomPart;
+    }
+
     document.getElementById('sellerForm').addEventListener('submit', event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const value = name => (data.get(name) || '-').toString().trim() || '-';
+      const ticketId = createTicketId();
       const message = [
         'Halo Lapak Mobil Bekas, saya ingin menawarkan mobil.',
+        '',
+        'No. Referensi: ' + ticketId,
         '',
         'DATA PENJUAL',
         'Nama: ' + value('sellerName'),
