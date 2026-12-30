@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jackrahmat.github.io/Lapak-Mobil-Bekas/sitemap.xml

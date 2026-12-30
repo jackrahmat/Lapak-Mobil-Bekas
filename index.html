@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123047">
-  <meta name="description" content="Lapak Mobil Bekas mencari Avanza, Innova Reborn, Fortuner, Xpander, HR-V, CR-V, dan Ertiga. Isi form penawaran mobil bekas Anda.">
+  <meta name="description" content="Lapak Mobil Bekas mencari Avanza, Innova Reborn, Fortuner, Xpander, HR-V, CR-V, dan Ertiga di Jabodetabek. Isi form penawaran mobil bekas Anda.">
+  <meta name="google-site-verification" content="1CQ1S_YkSw5pJzTsfmZRelBwZxezMCFv1jraWSAX424">
   <title>Lapak Mobil Bekas | Siap Membeli Mobil Anda</title>
   <link rel="canonical" href="https://jackrahmat.github.io/Lapak-Mobil-Bekas/">
   <meta property="og:title" content="Lapak Mobil Bekas | Siap Membeli Mobil Anda">
@@ -246,6 +247,10 @@
         </aside>
 
         <form id="sellerForm">
+          <div class="field" aria-hidden="true" style="position:absolute;left:-10000px">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="form-grid">
             <div class="field"><label for="sellerName">Nama penjual <span>*</span></label><input id="sellerName" name="sellerName" type="text" placeholder="Nama lengkap" required></div>
             <div class="field"><label for="sellerPhone">Nomor WhatsApp <span>*</span></label><input id="sellerPhone" name="sellerPhone" type="tel" inputmode="tel" placeholder="Contoh: 08123456789" required></div>
@@ -278,7 +283,7 @@
           </div>
 
           <div class="form-actions">
-            <p>Dengan mengirim, Anda setuju untuk dihubungi terkait penawaran mobil ini.</p>
+            <p>Data digunakan untuk meninjau penawaran dan menghubungi Anda. Jika penyimpanan lead diaktifkan, data masuk ke spreadsheet privat.</p>
             <button class="button submit-button" type="submit">Kirim ke WhatsApp</button>
           </div>
         </form>
@@ -289,6 +294,7 @@
   <footer>
     <div class="wrap footer">
       <p><b>Lapak Mobil Bekas</b> · © <span id="year"></span></p>
+      <a href="jual-mobil-bekas-jabodetabek/">Area layanan Jabodetabek</a>
       <a href="https://wa.me/6281318698663" target="_blank" rel="noopener">Hubungi: 0813-1869-8663</a>
     </div>
   </footer>
@@ -365,12 +371,37 @@
       });
     });
 
+    function createTicketId() {
+      const now = new Date();
+      const date = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0')
+      ].join('');
+      const randomPart = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, '0');
+      return 'LMB-' + date + '-' + randomPart;
+    }
+
+    const leadEndpoint = '';
+
     document.getElementById('sellerForm').addEventListener('submit', event => {
       event.preventDefault();
+      if (leadEndpoint) {
+        const form = event.currentTarget;
+        form.action = leadEndpoint;
+        form.method = 'post';
+        form.target = '_blank';
+        form.submit();
+        return;
+      }
+
       const data = new FormData(event.currentTarget);
       const value = name => (data.get(name) || '-').toString().trim() || '-';
+      const ticketId = createTicketId();
       const message = [
         'Halo Lapak Mobil Bekas, saya ingin menawarkan mobil.',
+        '',
+        'No. Referensi: ' + ticketId,
         '',
         'DATA PENJUAL',
         'Nama: ' + value('sellerName'),
